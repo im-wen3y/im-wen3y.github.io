@@ -73,7 +73,7 @@ Design 캔버스(화면 기획서 v0.1)의 내용을 개발용으로 옮긴 문�
 - 모바일 메뉴: 열기/닫기 버튼, 항목 세로 나열, Esc와 바깥 영역으로 닫기 [제안]
 - Footer (모든 화면): © 2026 · GitHub ↗ · Velog ↗. 모바일 노출 여부 I-16 (시안은 노출)
 
-### 테마 (I-15 결정: 기획서 v0.1 팔레트)
+### 테마 (I-15 결정: Spring Jade 팔레트)
 
 - 첫 방문은 `prefers-color-scheme`를 따름 [제안]. 토글로 고르면 localStorage에 저장하고 유지
 - `<html data-theme="light|dark">`로 전환. 그리기 전에 `<head>` 인라인 스크립트로 적용해 깜빡임 방지 [제안]
@@ -268,7 +268,7 @@ draft: false
 | I-10 | 태그 URL 규칙 | 소문자 kebab-case: Next.js → next-js, TanStack Query → tanstack-query. 한글 태그(회고 등) 처리는 아직 안 정함 — 그대로 두는 안 [제안] | FE-06 24 |
 | I-11 | 도메인 · 배포 | 커스텀 도메인 im-wen3y.dev 사용. 배포는 GitHub Pages 대신 Vercel (웬디가 직접 연결). astro.config의 site를 https://im-wen3y.dev로 | FE-02 28 |
 | I-12 | 브레이크포인트 | 03의 구간 그대로 확정: Mobile < 768 · Tablet 768 ~ 1199 · Desktop ≥ 1200 | FE-03 |
-| I-15 | 색 토큰 기준 | 기획서 v0.1 팔레트(라이트 · 다크)로 통일. DS 01 · 02 보드와 디자인 시스템에 반영. 크기 · 간격 · 모서리 · 코드 글꼴은 기존 값 유지 | FE-03 |
+| I-15 | 색 토큰 기준 | 5개 프리뷰 중 Spring Jade 선택. Jade 인터랙션, Peach 보조 강조, Champagne 하이라이트 토큰 사용. tokens.json과 tokens.css에 라이트·다크 값 반영. 기존 폰트·레이아웃·간격 유지. 캔버스 시안은 별도 갱신 필요 | FE-03 |
 | I-18 | 추가 시안 | 모두 그림 (시안 줄 오른쪽): 시리즈 글 상세 · SERIES-02 · TAG-01 · SEARCH-01(결과 없음 포함) · SYS-01 · 모바일 메뉴 열림 · 목차 바텀시트 · 다크 모드(HOME-01 D·M, 시리즈 글 상세 D). 다른 화면 다크는 같은 토큰 치환 | FE-09 20 24 25 26 |
 | I-23 | 시리즈 진입 경로 | 글 상세 시리즈 박스에서만 진입 (글 하나하나가 단독 글이기도 해서 메뉴 · 탭은 두지 않음). 박스의 시리즈 이름 → SERIES-02. 시리즈 목록 페이지는 MVP에서 뺌 (2단계, /series 주소만 비워 둠) | FE-32 34 |
 | I-19 | 시리즈 기능 범위 | 이름은 “시리즈”. MVP 범위는 시리즈 박스 + 시리즈 상세(SERIES-02, /series/[id]). 시리즈 목록(SERIES-01, /series)은 2단계 | FE-31 32 34 |

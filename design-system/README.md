@@ -14,7 +14,7 @@
 
 ---
 
-프론트엔드 개발 블로그 im-wen3y.dev의 디자인 시스템입니다. 색은 화면 기획서 v0.1 팔레트(라이트 · 다크)를 따르고, 크기 · 간격 · 모서리는 예전 시안 실측값에서 시작했습니다. 기획서와 시안에 없어 새로 정한 값은 토큰 메모와 컴포넌트 설명에 [제안]으로 표시했습니다.
+프론트엔드 개발 블로그 im-wen3y.dev의 디자인 시스템입니다. 색은 비교 프리뷰에서 선택한 Spring Jade 팔레트(라이트·다크)를 따릅니다. 기존 IBM Plex Sans KR·IBM Plex Mono·Bungee, 레이아웃·크기·간격은 유지합니다. 캔버스 시안은 별도로 갱신해야 합니다.
 
 ## 문구
 
@@ -27,12 +27,14 @@
 ## 색
 
 - 페이지는 `bg-canvas` 위에 `text-primary`로 씁니다. 설명 · 요약 · 메타 · 비활성 메뉴는 `text-secondary`입니다.
-- 포인트 색은 `accent-primary` 하나입니다. Primary 버튼, Text link, 글 상세 태그 표기, 목차 활성 항목, 현재 페이지 번호에만 씁니다. hover · pressed는 `accent-hover`입니다.
+- 주요 인터랙션은 Jade 계열 `accent-primary`입니다. 라이트는 Jade 700, 다크는 Jade 400을 사용합니다. hover · pressed는 `accent-hover`입니다.
+- `tokens.json`의 `color.primitives`와 `tokens.css`의 `--jade-*` · `--peach-*` · `--champagne-*`는 원색 스케일입니다. 컴포넌트는 용도별 시맨틱 변수를 사용합니다.
+- Peach 보조 강조는 `bg-secondary-subtle` / `text-on-secondary`, Champagne 인용·하이라이트는 `bg-highlight` / `text-on-highlight`를 사용합니다. 모든 태그에 보조색을 임의 배정하지 않습니다.
 - `accent-primary`로 채운 면 위 글자는 흰색을 직접 쓰지 말고 `text-on-accent`를 씁니다. Dark에서는 포인트 색이 밝아져 글자가 어두운 색으로 바뀝니다.
 - 칩과 태그는 `bg-accent-subtle` 위에 `text-accent-strong`으로 씁니다.
 - 면 구분은 1px `border-default` 선과 `bg-surface` 배경으로만 합니다. 그림자는 맨 위로 버튼의 `shadow-float` 하나뿐입니다.
 - 코드 블록은 두 모드 모두 `bg-code` 위 `code-text`, 키워드는 `code-keyword`, 주석은 `code-comment`입니다.
-- 모든 글자 색은 각자의 메모에 적은 배경 위에서 Light · Dark 모두 4.5:1 이상입니다. 단, `border-default`는 장식선 값이라 입력창 경계로는 3:1에 못 미칩니다. 기획서 값을 그대로 두었으므로 입력창은 focus 표시로 보완합니다.
+- 주요 텍스트·버튼·태그·코드·강조·선택 색상 쌍은 `node scripts/check-colors.mjs`로 양쪽 테마 대비와 JSON/CSS 일치를 확인합니다. 전체 WCAG 적합성 검증은 아닙니다. `border-default`는 장식선이며 입력 경계에 3:1 대비가 필요하면 별도 보완합니다.
 - 키보드 focus는 `focus-ring` 2px 실선, offset 3px입니다 [제안].
 
 ## 테마

@@ -3,6 +3,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-sans); background: var(--bg-canvas); color: var(--text-primary); }
+::selection { background: var(--selection-bg); color: var(--selection-text); }
 html { color-scheme: light; }
 html[data-theme='dark'] { color-scheme: dark; }
 h1, h2, h3, p { margin: 0; }
