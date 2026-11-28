@@ -4,4 +4,4 @@
 
 - `caption` 스타일 (14/500, 글 상세는 15) · `text-secondary`.
 - 날짜는 `YYYY.MM.DD`, 항목 사이 “ · ” (가운뎃점, 앞뒤 공백). `<time datetime>`으로 감쌉니다.
-- 홈 PostCard “주제 · 날짜”, 목록 PostListItem “날짜 · 주제”, 글 상세 “날짜”. 홈과 목록의 순서를 맞출지는 I-05.
+- 홈 PostCard와 목록 PostListItem 모두 “날짜 · 주제”, 글 상세 “날짜” (I-05 결정).

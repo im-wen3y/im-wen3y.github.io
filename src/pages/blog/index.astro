@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogList from '../../components/BlogList.astro';
+import { getPublishedPosts, getTags } from '../../lib/posts';
+import { paginatePosts } from '../../lib/pagination';
+const posts = await getPublishedPosts();
+const page = paginatePosts(posts)[0]!;
+---
+<BaseLayout title="글" description="프론트엔드 개발 과정에서 고민하고 배운 글을 최신순으로 살펴봅니다.">
+  <BlogList page={page} topics={getTags(posts)} />
+</BaseLayout>

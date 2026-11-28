@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogList from '../../../components/BlogList.astro';
+import { getPublishedPosts, getTags } from '../../../lib/posts';
+import { paginatePosts } from '../../../lib/pagination';
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const topics = getTags(posts);
+  return paginatePosts(posts).slice(1).map(page => ({ params: { page: String(page.currentPage) }, props: { page, topics } }));
+}
+const { page, topics } = Astro.props;
+---
+<BaseLayout title={`글 ${page.currentPage}페이지`} description="프론트엔드 개발 과정에서 고민하고 배운 글을 최신순으로 살펴봅니다.">
+  <BlogList page={page} topics={topics} />
+</BaseLayout>
