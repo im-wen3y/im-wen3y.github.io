@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import { getPublishedPosts, getPostNavigation } from '../../lib/posts';
+// draft는 getPublishedPosts에서 빠지므로 페이지가 만들어지지 않습니다 (SYS-01).
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map(post => {
+    const { prev, next } = getPostNavigation(posts, post.id);
+    return { params: { slug: post.id }, props: { post, prev, next } };
+  });
+}
+const { post, prev, next } = Astro.props;
+const { Content } = await render(post);
+---
+<PostLayout post={post} prev={prev} next={next}><Content /></PostLayout>

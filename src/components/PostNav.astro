@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { postHref } from '../lib/posts';
+import type { Post } from '../lib/posts';
+interface Props { prev?: Post; next?: Post; }
+const { prev, next } = Astro.props;
+---
+{(prev || next) && (
+  <nav class="w-postnav" aria-label="이전 · 다음 글">
+    {prev && (
+      <a href={postHref(prev)} class="is-prev">
+        <span class="w-postnav__label"><Icon name="arrow_back" />이전 글</span>
+        <span class="w-postnav__title">{prev.data.title}</span>
+      </a>
+    )}
+    {next && (
+      <a href={postHref(next)} class:list={['is-next', { 'is-only': !prev }]}>
+        <span class="w-postnav__label">다음 글<Icon name="arrow_forward" /></span>
+        <span class="w-postnav__title">{next.data.title}</span>
+      </a>
+    )}
+  </nav>
+)}
+<style>
+  .w-postnav a { min-width: 0; overflow-wrap: anywhere; }
+  .w-postnav a:hover .w-postnav__title { color: var(--accent-primary); }
+  .is-only { grid-column: 2; }
+  @media (max-width: 767px) { .is-only { grid-column: auto; } }
+</style>

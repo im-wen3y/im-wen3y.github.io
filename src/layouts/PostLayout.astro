@@ -1,0 +1,57 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PostNav from '../components/PostNav.astro';
+import Tag from '../components/Tag.astro';
+import { formatDate, tagSlug } from '../lib/posts';
+import type { Post } from '../lib/posts';
+interface Props { post: Post; prev?: Post; next?: Post; }
+const { post, prev, next } = Astro.props;
+const { title, description, publishedDate, tags } = post.data;
+---
+<BaseLayout title={title} description={description}>
+  <article class="post">
+    <header class="post__header">
+      <!-- I-08 결정: 상단은 링크가 아닌 전체 태그 텍스트. 색은 text-secondary -->
+      <p class="eyebrow post__tags">{tags.join(' · ')}</p>
+      <h1 class="heading-1">{title}</h1>
+      <p class="w-meta post__meta"><time datetime={formatDate(publishedDate).replaceAll(".", "-")}>{formatDate(publishedDate)}</time></p>
+    </header>
+    <div class="post__body prose"><slot /></div>
+    <footer class="post__footer">
+      <div class="w-chips" aria-label="태그">
+        {tags.map(tag => <Tag href={`/tags/${tagSlug(tag)}`}>{tag}</Tag>)}
+      </div>
+      <PostNav prev={prev} next={next} />
+    </footer>
+  </article>
+</BaseLayout>
+<style>
+  .post { max-width: var(--layout-article); margin-inline: auto; min-width: 0; }
+  .post__header { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-12); }
+  .post__tags { color: var(--text-secondary); overflow-wrap: anywhere; }
+  .post__header h1 { overflow-wrap: anywhere; }
+  .post__meta { font-size: 15px; }
+  .post__footer { display: flex; flex-direction: column; gap: var(--space-12); margin-top: var(--space-16); padding-top: var(--space-8); border-top: 1px solid var(--border-default); }
+  @media (max-width: 767px) { .post__tags { font-size: 13px; } .post__header { padding-bottom: var(--space-8); } .post__footer { margin-top: var(--space-12); } }
+
+  /* 본문 타이포: body 18/1.8, H2 = heading-3, H3는 [제안] 22/1.4 */
+  .prose { font-size: 18px; line-height: 1.8; overflow-wrap: anywhere; min-width: 0; }
+  .prose :global(> * + *) { margin-top: var(--space-6); }
+  .prose :global(h2) { margin-top: var(--space-16); font-size: 28px; line-height: 1.4; font-weight: 700; }
+  .prose :global(h3) { margin-top: var(--space-12); font-size: 22px; line-height: 1.4; font-weight: 700; }
+  .prose :global(h2 + *), .prose :global(h3 + *) { margin-top: var(--space-4); }
+  .prose :global(a) { color: var(--accent-primary); text-underline-offset: 3px; }
+  .prose :global(a:hover) { color: var(--accent-hover); }
+  .prose :global(ul), .prose :global(ol) { padding-left: var(--space-6); }
+  .prose :global(li + li) { margin-top: var(--space-2); }
+  .prose :global(blockquote) { margin-inline: 0; padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--bg-highlight); color: var(--text-on-highlight); }
+  .prose :global(blockquote > * + *) { margin-top: var(--space-3); }
+  .prose :global(:not(pre) > code) { font-family: var(--font-mono); font-size: 0.9em; padding: 0.1em 0.4em; border-radius: var(--radius-sm); background: var(--bg-accent-subtle); color: var(--text-accent-strong); }
+  .prose :global(pre) { margin-inline: 0; padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); overflow-x: auto; font-family: var(--font-mono); font-size: 15px; line-height: 1.8; }
+  .prose :global(pre code) { font-family: inherit; }
+  .prose :global(img) { display: block; max-width: 100%; height: auto; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--border-default); margin-block: var(--space-12); }
+  .prose :global(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
+  .prose :global(th), .prose :global(td) { padding: var(--space-2) var(--space-3); border: 1px solid var(--border-default); text-align: left; }
+  @media (max-width: 767px) { .prose { font-size: 17px; } .prose :global(h2) { margin-top: var(--space-12); font-size: 22px; } .prose :global(h3) { font-size: 19px; } .prose :global(pre) { padding: var(--space-4); font-size: 14px; } }
+</style>
