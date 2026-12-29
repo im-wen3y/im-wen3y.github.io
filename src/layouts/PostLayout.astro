@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import CodeCopy from '../components/CodeCopy.astro';
 import PostNav from '../components/PostNav.astro';
 import Tag from '../components/Tag.astro';
 import { formatDate, tagSlug } from '../lib/posts';
@@ -17,6 +18,7 @@ const { title, description, publishedDate, tags } = post.data;
       <p class="w-meta post__meta"><time datetime={formatDate(publishedDate).replaceAll(".", "-")}>{formatDate(publishedDate)}</time></p>
     </header>
     <div class="post__body prose"><slot /></div>
+    <CodeCopy />
     <footer class="post__footer">
       <div class="w-chips" aria-label="태그">
         {tags.map(tag => <Tag href={`/tags/${tagSlug(tag)}`}>{tag}</Tag>)}
@@ -47,11 +49,11 @@ const { title, description, publishedDate, tags } = post.data;
   .prose :global(blockquote) { margin-inline: 0; padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--bg-highlight); color: var(--text-on-highlight); }
   .prose :global(blockquote > * + *) { margin-top: var(--space-3); }
   .prose :global(:not(pre) > code) { font-family: var(--font-mono); font-size: 0.9em; padding: 0.1em 0.4em; border-radius: var(--radius-sm); background: var(--bg-accent-subtle); color: var(--text-accent-strong); }
-  .prose :global(pre) { margin-inline: 0; padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); overflow-x: auto; font-family: var(--font-mono); font-size: 15px; line-height: 1.8; }
+  .prose :global(pre) { max-width: 100%; overflow-x: auto; }
   .prose :global(pre code) { font-family: inherit; }
   .prose :global(img) { display: block; max-width: 100%; height: auto; }
   .prose :global(hr) { border: 0; border-top: 1px solid var(--border-default); margin-block: var(--space-12); }
   .prose :global(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
   .prose :global(th), .prose :global(td) { padding: var(--space-2) var(--space-3); border: 1px solid var(--border-default); text-align: left; }
-  @media (max-width: 767px) { .prose { font-size: 17px; } .prose :global(h2) { margin-top: var(--space-12); font-size: 22px; } .prose :global(h3) { font-size: 19px; } .prose :global(pre) { padding: var(--space-4); font-size: 14px; } }
+  @media (max-width: 767px) { .prose { font-size: 17px; } .prose :global(h2) { margin-top: var(--space-12); font-size: 22px; } .prose :global(h3) { font-size: 19px; } }
 </style>

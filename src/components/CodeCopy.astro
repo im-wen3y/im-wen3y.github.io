@@ -1,0 +1,30 @@
+<script>
+  for (const block of document.querySelectorAll('.post__body .w-code')) {
+    const header = block.querySelector('figcaption');
+    const code = block.querySelector('pre > code');
+    if (!header || !code) continue;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'w-code__copy';
+    button.textContent = '복사';
+    button.setAttribute('aria-live', 'polite');
+    header.append(button);
+
+    let reset: number | undefined;
+    button.addEventListener('click', async () => {
+      if (button.getAttribute('aria-busy') === 'true') return;
+      window.clearTimeout(reset);
+      button.setAttribute('aria-busy', 'true');
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = '복사됨';
+      } catch {
+        button.textContent = '복사 실패';
+      } finally {
+        button.removeAttribute('aria-busy');
+        reset = window.setTimeout(() => { button.textContent = '복사'; }, 2000);
+      }
+    });
+  }
+</script>
