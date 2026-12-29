@@ -1,3 +1,4 @@
+import { seriesPosts as getSeriesPosts } from './series.ts';
 import type { CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
@@ -53,8 +54,7 @@ export function getPostNavigation(posts: Post[], id: string) {
   if (!current) return { prev: undefined, next: undefined };
   if (current.data.series) {
     const seriesId = current.data.series.id;
-    const seriesPosts = published.filter(post => post.data.series?.id === seriesId)
-      .sort((a, b) => a.data.seriesOrder! - b.data.seriesOrder!);
+    const seriesPosts = getSeriesPosts(published, seriesId);
     const index = seriesPosts.findIndex(post => post.id === id);
     return { prev: seriesPosts[index - 1], next: seriesPosts[index + 1] };
   }
