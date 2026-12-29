@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchInput from '../components/SearchInput.astro';
+import TopicChip from '../components/TopicChip.astro';
+import PostListItem from '../components/PostListItem.astro';
+import TextLink from '../components/TextLink.astro';
+import { getPublishedPosts, getTags, postHref, formatDate } from '../lib/posts';
+const posts = await getPublishedPosts();
+---
+<BaseLayout title="검색" description="제목과 본문에서 글을 검색합니다.">
+  <section class="search">
+    <h1 class="display">검색</h1>
+    <SearchInput />
+    <p id="status" role="status">제목이나 본문의 단어로 검색해 보세요</p>
+    <nav class="w-chips" aria-label="글 주제">
+      {getTags(posts).map(tag => <TopicChip href={'/tags/' + encodeURIComponent(tag.slug)}>{tag.name}</TopicChip>)}
+    </nav>
+    <ul hidden>{posts.map(post => <li data-url={postHref(post)}>
+      <PostListItem href={postHref(post)} title={post.data.title} description={post.data.description}
+        publishedDate={formatDate(post.data.publishedDate).replaceAll('.', '-')} topic={post.data.tags[0]!} metaOrder="date-first" />
+    </li>)}</ul>
+    <div id="fallback" hidden>
+      <p>다른 검색어를 입력해 보세요.</p>
+      <button class="w-btn w-btn--small" hidden>다시 시도</button>
+      <TextLink href="/blog">전체 글 보기</TextLink>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const query = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+  const section = document.querySelector<HTMLElement>('.search')!;
+  const status = section.querySelector('#status')!;
+  const list = section.querySelector('ul')!;
+  const fallback = section.querySelector<HTMLElement>('#fallback')!;
+  const retry = fallback.querySelector('button')!;
+  async function search() {
+    section.querySelector('nav')!.hidden = true;
+    fallback.hidden = true;
+    status.textContent = '검색 준비 중';
+    try {
+      const response = await fetch('/search-index.json');
+      if (!response.ok) throw new Error();
+      const index: {href:string; text:string}[] = await response.json();
+      const term = query.normalize('NFC').toLowerCase();
+      const matches = new Set(index.filter(item => item.text.includes(term)).map(item => item.href));
+      for (const item of list.querySelectorAll('li')) item.hidden = !matches.has(item.dataset.url!);
+      list.hidden = matches.size === 0;
+      status.textContent = matches.size ? `‘${query}’ 검색 결과 ${matches.size}건` : `‘${query}’에 맞는 글이 없습니다`;
+      fallback.hidden = matches.size > 0;
+      retry.hidden = true;
+      fallback.querySelector('p')!.hidden = false;
+    } catch {
+      status.textContent = '검색을 불러오지 못했습니다';
+      fallback.hidden = retry.hidden = false;
+      fallback.querySelector('p')!.hidden = true;
+    }
+  }
+  if (query) {
+    section.querySelector('input')!.value = query;
+    retry.onclick = search;
+    search();
+  }
+</script>
+<style>
+  .search { display: grid; gap: var(--space-8); grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere; }
+  ul { padding: 0; margin: 0; list-style: none; }
+  #fallback { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
+</style>
