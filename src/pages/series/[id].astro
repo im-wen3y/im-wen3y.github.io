@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import { getPublishedPosts, postHref, formatDate } from '../../lib/posts';
+import { seriesPosts } from '../../lib/series';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostListItem from '../../components/PostListItem.astro';
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  if (!posts.some(post => post.data.series)) return [];
+  return (await getCollection('series')).flatMap(series => {
+    const items = seriesPosts(posts, series.id);
+    return items.length ? [{params:{id:series.id},props:{items,series}}] : [];
+  });
+}
+const { items, series } = Astro.props;
+const { title, description } = series.data;
+---
+<BaseLayout {title} {description}>
+  <h1 class="heading-1">{title}</h1>
+  <p class="lead">{description}</p>
+  <ol>{items.map(item => <li><PostListItem href={postHref(item)} title={item.data.title}
+    description={item.data.description} topic={item.data.tags[0]!} metaOrder="date-first"
+    publishedDate={formatDate(item.data.publishedDate).replaceAll('.', '-')} /></li>)}</ol>
+</BaseLayout>
+<style>
+  h1, p { overflow-wrap: anywhere; }
+  p { margin-block: var(--space-6); }
+  ol { padding-left: var(--space-6); }
+</style>
