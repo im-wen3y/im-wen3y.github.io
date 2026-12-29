@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from 'astro';
 import TocSheet from '../components/TocSheet.astro';
 import Toc from '../components/Toc.astro';
+import ScrollTop from '../components/ScrollTop.astro';
 import TextLink from '../components/TextLink.astro';
 import BaseLayout from './BaseLayout.astro';
 import CodeCopy from '../components/CodeCopy.astro';
@@ -36,6 +37,7 @@ const { title, description, publishedDate, tags } = post.data;
   </article>
   </div>
   <div class="reading-tools">
+    <ScrollTop />
     {hasToc && <TocSheet />}
   </div>
   <script>

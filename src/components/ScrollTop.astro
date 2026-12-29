@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+---
+<button class="w-iconbtn w-iconbtn--top" aria-label="맨 위로" hidden><Icon name="arrow_upward" /></button>
+<script>
+  const topButton = document.querySelector<HTMLButtonElement>('.w-iconbtn--top')!;
+  const update = () => { topButton.hidden = scrollY < innerHeight; };
+  update();
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  topButton.onclick = () => {
+    document.getElementById('main-content')?.focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  };
+</script>
