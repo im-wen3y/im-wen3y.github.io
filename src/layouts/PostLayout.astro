@@ -1,15 +1,21 @@
 ---
+import type { MarkdownHeading } from 'astro';
+import Toc from '../components/Toc.astro';
+import TextLink from '../components/TextLink.astro';
 import BaseLayout from './BaseLayout.astro';
 import CodeCopy from '../components/CodeCopy.astro';
 import PostNav from '../components/PostNav.astro';
 import Tag from '../components/Tag.astro';
 import { formatDate, tagSlug } from '../lib/posts';
 import type { Post } from '../lib/posts';
-interface Props { post: Post; prev?: Post; next?: Post; }
-const { post, prev, next } = Astro.props;
+interface Props { headings: MarkdownHeading[]; post: Post; prev?: Post; next?: Post; }
+const { post, prev, next, headings } = Astro.props;
+const hasToc = headings.some(h => h.depth === 2);
 const { title, description, publishedDate, tags } = post.data;
 ---
 <BaseLayout title={title} description={description}>
+  <div class:list={['reader', { 'with-toc': hasToc }]}>
+  {hasToc && <Toc headings={headings} />}
   <article class="post">
     <header class="post__header">
       <!-- I-08 결정: 상단은 링크가 아닌 전체 태그 텍스트. 색은 text-secondary -->
@@ -24,11 +30,19 @@ const { title, description, publishedDate, tags } = post.data;
         {tags.map(tag => <Tag href={`/tags/${tagSlug(tag)}`}>{tag}</Tag>)}
       </div>
       <PostNav prev={prev} next={next} />
+      <TextLink href="/blog">전체 글 보기</TextLink>
     </footer>
   </article>
+  </div>
 </BaseLayout>
 <style>
-  .post { max-width: var(--layout-article); margin-inline: auto; min-width: 0; }
+  .reader { max-width: var(--layout-article); margin-inline: auto; }
+  @media (min-width: 1200px) {
+    .with-toc { display: grid; grid-template-columns: minmax(0, var(--layout-article)) var(--layout-toc); gap: var(--space-16); align-items: start; max-width: calc(var(--layout-article) + var(--space-16) + var(--layout-toc)); }
+    .with-toc .post { grid-area: 1 / 1; }
+  }
+  .prose :global(:is(h2,h3)) { scroll-margin-top: var(--space-8); }
+  .post { width: 100%; max-width: var(--layout-article); margin-inline: auto; min-width: 0; }
   .post__header { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-12); }
   .post__tags { color: var(--text-secondary); overflow-wrap: anywhere; }
   .post__header h1 { overflow-wrap: anywhere; }
