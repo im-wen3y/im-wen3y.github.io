@@ -19,7 +19,7 @@ const series = post.data.series ? seriesPosts(await getPublishedPosts(), post.da
 const hasToc = headings.some(h => h.depth === 2);
 const { title, description, publishedDate, tags } = post.data;
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout article title={title} description={description}>
   <div class:list={['reader', { 'with-toc': hasToc }]}>
   {hasToc && <Toc headings={headings} />}
   <article class="post">

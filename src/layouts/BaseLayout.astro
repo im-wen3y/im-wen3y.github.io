@@ -3,15 +3,24 @@ import '../styles/global.css';
 import Fonts from '../components/Fonts.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title?: string; description?: string; showVelog?: boolean; }
-const { title, description, showVelog = true } = Astro.props;
+interface Props { noindex?: boolean; article?: boolean; title?: string; description?: string; showVelog?: boolean; }
+const { title, description = '프론트엔드 개발 과정에서 겪은 문제와 해결 기록', showVelog = true, noindex, article } = Astro.props;
+const pageTitle = title ? title + ' | im-wen3y.dev' : 'im-wen3y.dev';
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
 ---
 <!doctype html>
 <html lang="ko" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>{title ? `${title} | im-wen3y.dev` : 'im-wen3y.dev'}</title>
+    <title>{pageTitle}</title>
+    {noindex ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={canonical} />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:type" content={article ? 'article' : 'website'} />
+    </>}
     {description && <meta name="description" content={description} />}
     <script is:inline>
       let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
