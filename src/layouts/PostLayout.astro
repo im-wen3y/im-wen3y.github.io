@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import TocSheet from '../components/TocSheet.astro';
 import Toc from '../components/Toc.astro';
 import TextLink from '../components/TextLink.astro';
 import BaseLayout from './BaseLayout.astro';
@@ -34,8 +35,46 @@ const { title, description, publishedDate, tags } = post.data;
     </footer>
   </article>
   </div>
+  <div class="reading-tools">
+    {hasToc && <TocSheet />}
+  </div>
+  <script>
+    import { readingViewport } from '../lib/readingViewport';
+    const tools = document.querySelector<HTMLElement>('.reading-tools')!;
+    const viewport = window.visualViewport;
+    const keyboard = (navigator as Navigator & {
+      virtualKeyboard?: EventTarget & { boundingRect: DOMRectReadOnly };
+    }).virtualKeyboard;
+    let frame = 0;
+    function align() {
+      frame = 0;
+      const root = document.documentElement;
+      const area = readingViewport(root.clientWidth, root.clientHeight, viewport, keyboard?.boundingRect);
+      tools.style.setProperty('--covered', area.bottom + 'px');
+      tools.style.setProperty('--right-inset', area.right + 'px');
+      tools.style.setProperty('--visible-height', area.visibleHeight + 'px');
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(align);
+    }
+    align();
+    viewport?.addEventListener('resize', schedule);
+    viewport?.addEventListener('scroll', schedule);
+    keyboard?.addEventListener('geometrychange', schedule);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    document.addEventListener('focusin', schedule);
+    document.addEventListener('focusout', schedule);
+  </script>
 </BaseLayout>
 <style>
+  .reading-tools {
+    position: fixed; z-index: 2; right: calc(var(--space-4) + max(env(safe-area-inset-right, 0px), var(--right-inset, 0px)));
+    bottom: calc(var(--space-4) + max(env(safe-area-inset-bottom), var(--covered, 0px)));
+    display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2);
+    pointer-events: none;
+  }
+  .reading-tools :global(button), .reading-tools :global(dialog) { pointer-events: auto; }
   .reader { max-width: var(--layout-article); margin-inline: auto; }
   @media (min-width: 1200px) {
     .with-toc { display: grid; grid-template-columns: minmax(0, var(--layout-article)) var(--layout-toc); gap: var(--space-16); align-items: start; max-width: calc(var(--layout-article) + var(--space-16) + var(--layout-toc)); }
