@@ -30,7 +30,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 767px) {
   .w-btn { min-height: 48px; }
   .w-btn--small { min-height: var(--layout-touch); }
-  .heading-1 { font-size: 32px; }
+  .display { font-size: 30px; }
+  .heading-1 { font-size: 28px; }
   .heading-2 { font-size: 28px; }
-  .body { font-size: 17px; }
 }

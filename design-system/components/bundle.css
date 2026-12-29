@@ -59,7 +59,7 @@
 /* PostCard · PostListItem */
 .w-post { display: flex; flex-direction: column; padding: var(--space-8) 0; border-top: 1px solid var(--border-default); text-decoration: none; color: var(--text-primary); }
 .w-post__title { margin-top: var(--space-3); font-size: 26px; line-height: 1.4; font-weight: 700; }
-.w-post__summary { margin-top: var(--space-2); font-size: 17px; line-height: 1.7; color: var(--text-secondary); }
+.w-post__summary { margin-top: var(--space-2); font-size: 17px; line-height: 1.6; color: var(--text-secondary); }
 .w-post__foot { margin-top: var(--space-4); display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-secondary); }
 .w-post__foot .w-icon { font-size: 21px; }
 .w-post:hover .w-post__title { color: var(--accent-primary); }
@@ -70,10 +70,10 @@
 .w-code { margin: 0; background: var(--bg-code); border-radius: var(--radius-md); padding: 20px 28px 28px; display: flex; flex-direction: column; gap: var(--space-4); }
 .w-code__head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 13px; color: var(--code-comment); }
 .w-code__copy { height: 32px; padding: 0 10px; border: 1px solid var(--code-border); border-radius: var(--radius-sm); background: transparent; font: inherit; font-family: var(--font-sans); font-size: 13px; color: var(--code-text); cursor: pointer; }
-.w-code pre { margin: 0; font-family: var(--font-mono); font-size: 15px; line-height: 1.8; color: var(--code-text); white-space: pre; overflow-x: auto; }
+.w-code pre { margin: 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.6; color: var(--code-text); white-space: pre; overflow-x: auto; }
 .w-code .kw { color: var(--code-keyword); }
 .w-code .cm { color: var(--code-comment); }
-@media (max-width: 767px) { .w-code pre { font-size: 14px; } .w-code { padding: 16px 20px 20px; } }
+@media (max-width: 767px) { .w-code pre { font-size: 13px; } .w-code { padding: 16px 20px 20px; } }
 /* TOC */
 .w-toc { padding: 4px 0 4px var(--space-6); border-left: 1px solid var(--border-default); display: flex; flex-direction: column; gap: var(--space-4); width: var(--layout-toc); box-sizing: border-box; }
 .w-toc__title { font-size: 14px; font-weight: 700; color: var(--text-primary); }

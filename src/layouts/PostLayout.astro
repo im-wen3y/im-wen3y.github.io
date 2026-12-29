@@ -30,7 +30,7 @@ const { title, description, publishedDate, tags } = post.data;
       <p class="w-meta post__meta"><time datetime={formatDate(publishedDate).replaceAll(".", "-")}>{formatDate(publishedDate)}</time><CopyLink /></p>
     </header>
     {series.length >= 2 && <SeriesBox posts={series} post={post} />}
-    <div class="post__body prose"><slot /></div>
+    <div class="post__body prose body"><slot /></div>
     <CodeCopy />
     <ImageZoom />
     <footer class="post__footer">
@@ -93,15 +93,14 @@ const { title, description, publishedDate, tags } = post.data;
   .post__header { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-12); }
   .post__tags { color: var(--text-secondary); overflow-wrap: anywhere; }
   .post__header h1 { overflow-wrap: anywhere; }
-  .post__meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; font-size: 15px; }
+  .post__meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
   .post__footer { display: flex; flex-direction: column; gap: var(--space-12); margin-top: var(--space-16); padding-top: var(--space-8); border-top: 1px solid var(--border-default); }
   @media (max-width: 767px) { .post__tags { font-size: 13px; } .post__header { padding-bottom: var(--space-8); } .post__footer { margin-top: var(--space-12); } }
 
-  /* 본문 타이포: body 18/1.8, H2 = heading-3, H3는 [제안] 22/1.4 */
-  .prose { font-size: 18px; line-height: 1.8; overflow-wrap: anywhere; min-width: 0; }
-  .prose :global(> * + *) { margin-top: var(--space-6); }
-  .prose :global(h2) { margin-top: var(--space-16); font-size: 28px; line-height: 1.4; font-weight: 700; }
-  .prose :global(h3) { margin-top: var(--space-12); font-size: 22px; line-height: 1.4; font-weight: 700; }
+  .prose { overflow-wrap: anywhere; min-width: 0; }
+  .prose :global(> * + *) { margin-top: var(--space-5); }
+  .prose :global(h2) { margin-top: var(--space-12); font-size: 24px; line-height: 1.4; font-weight: 700; }
+  .prose :global(h3) { margin-top: var(--space-12); font-size: 20px; line-height: 1.4; font-weight: 700; }
   .prose :global(h2 + *), .prose :global(h3 + *) { margin-top: var(--space-4); }
   .prose :global(a) { color: var(--accent-primary); text-underline-offset: 3px; }
   .prose :global(a:hover) { color: var(--accent-hover); }
@@ -116,5 +115,5 @@ const { title, description, publishedDate, tags } = post.data;
   .prose :global(hr) { border: 0; border-top: 1px solid var(--border-default); margin-block: var(--space-12); }
   .prose :global(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
   .prose :global(th), .prose :global(td) { padding: var(--space-2) var(--space-3); border: 1px solid var(--border-default); text-align: left; }
-  @media (max-width: 767px) { .prose { font-size: 17px; } .prose :global(h2) { margin-top: var(--space-12); font-size: 22px; } .prose :global(h3) { font-size: 19px; } }
+  @media (max-width: 767px) { .prose :global(h2) { margin-top: var(--space-10); font-size: 22px; } .prose :global(h3) { font-size: 18px; } }
 </style>

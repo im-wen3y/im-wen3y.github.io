@@ -48,7 +48,7 @@
 - 본문과 UI는 IBM Plex Sans KR(`font-sans`), 코드는 IBM Plex Mono(`font-mono`)입니다.
 - Bungee(`font-logo`)는 로고 “im-wen3y.dev”에만 씁니다. 제목이나 영어 문구에는 쓰지 않습니다. `font-synthesis: none`으로 가짜 굵기를 막습니다.
 - 세 글꼴 모두 Google Fonts에서 불러옵니다. 글꼴 파일은 이 시스템에 들어 있지 않습니다.
-- 크기는 Desktop 값이 토큰이고 Mobile 값은 각 스타일 메모에 있습니다: 글 본문 `body` 18/1.8 (Mobile 16~17), 글 제목 `heading-1` 44 (Mobile 32), 본문 소제목 `heading-3` 28 (Mobile 22).
+- 크기는 Desktop 값이 토큰이고 Mobile 값은 각 스타일 메모에 있습니다: 글 본문 `body` 16/1.6 (Mobile 16), 글 제목 `heading-1` 36 (Mobile 28), 본문 소제목 `heading-3` 24 (Mobile 22).
 
 ## 간격 · 모서리 · 레이아웃
 
