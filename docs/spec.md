@@ -37,7 +37,7 @@ Design 캔버스(화면 기획서 v0.1)의 내용을 개발용으로 옮긴 문�
 ### URL 정책
 
 - 글 주소는 `/blog/{slug}`로 고정. slug는 Markdown 파일명, 영문 kebab-case 권장 [제안]
-- 태그 URL: 소문자 kebab-case (`Next.js` → `next-js`, `TanStack Query` → `tanstack-query`) (I-10). 한글 태그는 그대로 두는 안 [제안]
+- 태그 URL: 소문자 kebab-case (`Next.js` → `next-js`, `TanStack Query` → `tanstack-query`) (I-10). 한글 태그는 그대로 유지
 - 외부 링크는 새 탭 + `rel="noopener"`, 링크 옆 `arrow_outward` 아이콘
 
 ### 주요 이동 경로
@@ -187,7 +187,7 @@ draft: false
 | ScrollTop | 숨김 / 노출 | 스크롤 위치가 화면 높이 1배 이상 [제안] | 오른쪽 아래 [↑]. 클릭 시 맨 위로 (reduced-motion이면 즉시 이동) |
 | 공통 · 테마 | 시스템 / 라이트 / 다크 | 저장값 없음 · 사용자 선택 | 저장값 없으면 시스템 설정. 선택은 저장해 다음 방문에도 유지 |
 | 공통 · JS 꺼짐 | 부분 동작 | 스크립트 비활성 | 본문 · 목록 · 링크는 정상. 검색 · 테마 토글 · 복사 · 바텀시트는 동작하지 않음 (목차는 링크 목록으로 노출) [제안] |
-| SeriesBox | 시리즈 글 1편 | 공개된 시리즈 글이 1편뿐 | 박스 표시, “1/1”, 이전 · 다음 비활성, 목록 보기 가능 [제안] — I-24 |
+| SeriesBox | 시리즈 글 1편 | 공개된 시리즈 글이 1편뿐 | 박스 숨김 (I-24) |
 | SeriesBox | draft 포함 | 시리즈 안 일부 글이 draft: true | 목록 · N/M · 이전/다음에서 제외. 번호는 공개 글 기준으로 다시 셈 |
 | SeriesBox | 첫 편 · 마지막 편 | seriesOrder 처음 · 끝 | 없는 쪽 버튼 비활성 (DS 03) |
 | PostNav · 시리즈 | 첫 편 · 마지막 편 | 시리즈 글의 본문 끝 | 없는 쪽 숨김. 시리즈 밖 글로 넘어가지 않음 [제안] (I-22) |
@@ -226,13 +226,13 @@ draft: false
 | FE-19 | 상세 기능 | 목차: H2 · H3 생성 + 스크롤 위치 활성 (Desktop) | components/Toc | BLOG-02 | FE-17 | P0 | M2 | — |
 | FE-20 | 상세 기능 | 모바일 목차 버튼 + 바텀시트 | components/TocSheet | BLOG-02 | FE-19 | P1 | M2 | I-13 |
 | FE-21 | 상세 기능 | 맨 위로 버튼 | components/ScrollTop | BLOG-02 | FE-17 | P1 | M2 | — |
-| FE-22 | 상세 기능 | 공유: 현재 글 URL 복사 | components/CopyLink | BLOG-02 | FE-17 | P1 | M2 | — |
+| FE-22 | 상세 기능 | 공유: 현재 글 URL 복사 | components/CopyLink | BLOG-02 | FE-17 | P1 | M2 | I-17 |
 | FE-23 | 상세 기능 | 본문 이미지: 폭 맞춤 · 클릭 확대 | Prose 스타일, 확대 컴포넌트 | BLOG-02 | FE-17 | P1 | M2 | I-14 |
 | FE-24 | 탐색 | TAG-01 태그별 글 (+ 페이지 분할) | pages/tags/[tag].astro | TAG-01 | FE-12 · FE-14 | P0 | M2 | I-03 · I-10 |
 | FE-25 | 탐색 | SEARCH-01 검색 인덱스 + 검색 UI + 결과 없음 안내 | pages/search.astro, 검색 인덱스 | SEARCH-01 · BLOG-01 | FE-12 | P0 | M2 | I-02 |
 | FE-26 | 마감 | SYS-01 404 | pages/404.astro | SYS-01 | FE-07 | P0 | M3 | — |
 | FE-27 | SEO | title · description · canonical · Open Graph | BaseLayout head | 전체 | FE-07 | P0 | M3 | — |
-| FE-28 | SEO | sitemap 자동 생성 (draft · 404 제외) | @astrojs/sitemap | 전체 | FE-02 | P0 | M3 | — |
+| FE-28 | SEO | sitemap 자동 생성 (draft · 404 제외) | pages/sitemap.xml.ts | 전체 | FE-02 | P0 | M3 | — |
 | FE-29 | SEO | RSS 피드 | pages/rss.xml.js | 전체 | FE-06 | P1 | M3 | — |
 | FE-31 | 시리즈 | 시리즈 컬렉션 + 유틸: 순서 정렬 · 위치 N/M · 시리즈 안 이전/다음 | src/content/series/*.json, src/lib/series.ts | 공통 | FE-04 | P0 | M2 | — |
 | FE-32 | 시리즈 | SeriesBox: 접기/펼치기 · 목록 · 이전/다음 (DS 03) | components/SeriesBox.astro | BLOG-02 | FE-31 · FE-17 | P0 | M2 | I-21 · I-22 |
@@ -269,7 +269,7 @@ draft: false
 | I-16 | 모바일 Footer | 데스크톱·모바일 모두 이 블로그 저장소 GitHub와 Velog 링크 표시. Velog 글 이전 완료 후 Velog 링크 제거 | FE-10 |
 | I-08 | 상세 태그 표기 | 상단 태그 줄과 하단 칩 모두 글의 전체 태그를 표시. 상단은 링크가 아닌 텍스트(`eyebrow`, `text-secondary`, 구분자 " · "), 하단은 TAG-01로 이동하는 칩 | FE-17 |
 | I-09 | 읽기 시간 | 표시하지 않음. 기준(분당 글자 수 · 코드 포함 여부)이 서비스마다 달라 숫자가 대략값이라 뺌. 시안 · 컴포넌트 · 데이터 모델(readingTime)에서 제거 | FE-06 |
-| I-10 | 태그 URL 규칙 | 소문자 kebab-case: Next.js → next-js, TanStack Query → tanstack-query. 한글 태그(회고 등) 처리는 아직 안 정함 — 그대로 두는 안 [제안] | FE-06 24 |
+| I-10 | 태그 URL 규칙 | 소문자 kebab-case: Next.js → next-js, TanStack Query → tanstack-query. 한글 태그는 그대로 유지 | FE-06 24 |
 | I-11 | 도메인 · 배포 | 커스텀 도메인 im-wen3y.dev 사용. 배포는 GitHub Pages 대신 Vercel (웬디가 직접 연결). astro.config의 site를 https://im-wen3y.dev로 | FE-02 28 |
 | I-12 | 브레이크포인트 | 03의 구간 그대로 확정: Mobile < 768 · Tablet 768 ~ 1199 · Desktop ≥ 1200 | FE-03 |
 | I-15 | 색 토큰 기준 | 5개 프리뷰 중 Spring Jade 선택. Jade 인터랙션, Peach 보조 강조, Champagne 하이라이트 토큰 사용. tokens.json과 tokens.css에 라이트·다크 값 반영. 기존 폰트·레이아웃·간격 유지. 캔버스 시안은 별도 갱신 필요 | FE-03 |
@@ -279,14 +279,7 @@ draft: false
 | I-20 | 시리즈 데이터 | 시리즈 파일을 따로 둠: src/content/series/{id}.json에 title · description, 글 frontmatter는 series(id) · seriesOrder로 참조 (reference). 이름 · 설명을 한 곳에서 관리하고 SERIES-02에 설명 표시 | FE-04 31 |
 | I-21 | 시리즈 박스 기본 상태 | 글마다 접힌 상태로 시작. 펼침 여부는 저장하지 않음 | FE-32 |
 | I-22 | 시리즈 글의 이전 · 다음 | 시리즈 글은 본문 끝 PostNav도 시리즈 순서(seriesOrder)로 이전 · 다음 편을 보여 줌 (벨로그 v2 방식). 시리즈가 아닌 글은 publishedDate 순 | FE-17 31 |
-
-### 아직 정하지 않음
-
-해당 작업을 시작할 때 웬디에게 확인합니다. 시안은 적힌 "시안 가정"대로 그려져 있습니다.
-
-| ID | 항목 | 내용 · 선택지 | 영향 작업 |
-|---|---|---|---|
-| I-13 | 모바일 목차 버튼 노출 | 하단 바 항상 노출 / 작은 플로팅 버튼 / 스크롤 방향에 따라 숨김 | FE-20 |
-| I-14 | 이미지 확대 범위 | 새 탭 원본 열기 / 화면 위 확대 보기(라이트박스) | FE-23 |
-| I-17 | 공유 버튼 위치 | 메타 줄 옆 / 본문 끝 / 이전·다음 위 중 선택 | FE-22 |
-| I-24 | 시리즈 글 1편일 때 | 공개된 시리즈 글이 1편뿐이면 ① 박스 표시 “1/1” (연재 시작을 알림) [제안] ② 2편이 될 때까지 박스 숨김 | FE-32 |
+| I-13 | 모바일 목차 버튼 노출 | 모바일과 태블릿 오른쪽 아래 작은 플로팅 버튼. 주소창 · 키보드 · 안전 여백 반영 | FE-20 |
+| I-14 | 이미지 확대 범위 | 화면 위 확대 보기 | FE-23 |
+| I-17 | 공유 버튼 위치 | 날짜 옆 | FE-22 |
+| I-24 | 시리즈 박스 | 공개된 글 두 편부터 표시 | FE-32 |

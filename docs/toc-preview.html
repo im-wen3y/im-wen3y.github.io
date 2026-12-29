@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모바일 목차 비교</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<style>
+*{box-sizing:border-box}body{background:var(--bg-canvas);color:var(--text-primary);font:16px/1.6 var(--font-sans);margin:auto;max-width:1184px;padding:24px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+h1{font-size:26px}h2{font-size:19px;margin-bottom:0}p{color:var(--text-secondary);margin:8px 0 20px}
+.phone{height:min(64vh,560px);position:relative;border:1px solid var(--border-default);border-radius:20px;overflow:hidden;background:var(--bg-surface)}
+article{height:100%;overflow:auto;padding:20px 20px 72px;overscroll-behavior:contain;scrollbar-width:thin}
+button{font:inherit;font-weight:700;cursor:pointer;color:var(--accent-primary);background:var(--bg-surface);border:0;min-height:48px}
+.open{position:absolute;bottom:0;left:0;width:100%;height:56px;border-top:1px solid var(--border-default);transition:transform .2s}
+.small{bottom:16px;left:16px;width:auto;padding:0 16px;border:1px solid var(--border-default);border-radius:99px;height:48px}
+.hide{transform:translateY(100%)}aside{position:absolute;bottom:0;width:100%;background:var(--bg-canvas);padding:16px;border-top:1px solid var(--border-default)}aside button{display:block;width:100%;text-align:left;background:transparent}
+</style><h1>모바일 목차 비교</h1><p>각 화면 안에서 아래로 읽다가 위로 조금 올려 보세요. 목차를 누르면 같은 목록이 열립니다.</p><main></main>
+<script>
+const sections=['무엇을 보고 있었나','왜 그렇게 동작했나','내가 선택한 방식과 이유','확인해 본 것','배운 점'];
+const body=['할 일 목록에서 체크박스를 누르면 그 항목의 완료 상태만 바뀌어야 한다. 그런데 값을 바꿔도 화면은 그대로였다.','콘솔에서 확인하면 값은 바뀌어 있었다. React가 비교하는 이전 배열과 새 배열은 같은 객체를 가리키고 있었다.','map으로 새 배열을 만들고, 체크한 항목만 새 객체로 바꿨다. 나머지 항목은 그대로 돌려줬다.','변경된 항목과 나머지 항목을 나눠서 비교했다. 바뀐 항목만 참조가 달라졌다.','값이 바뀌는 것과 화면이 갱신되는 것은 별개였다. 다음 리뷰에서는 두 가지를 나눠서 설명하려고 한다.'];
+['작은 버튼','항상 보이는 하단 바','읽을 때 숨는 하단 바'].forEach((name,i)=>{
+const panel=document.createElement('section');
+panel.innerHTML='<h2>'+(i+1)+' · '+name+'</h2><p>'+['왼쪽 아래에 작게 떠 있어요.','화면 아래 한 줄을 항상 차지해요.','아래로 내리면 숨고 위로 올리면 나타나요.'][i]+'</p><div class="phone"><article><b>im-wen3y.dev</b><h2>체크박스를 눌렀는데 화면이 안 바뀐다</h2><p>2026.09.06</p>'+sections.map((s,j)=>'<h3>'+s+'</h3><p>'+body[j]+'</p>').join('')+'</article><button class="open '+(!i?'small':'')+'">☰ 목차'+(i?' 보기':'')+'</button><aside hidden>'+sections.map(s=>'<button>'+s+'</button>').join('')+'<button>닫기</button></aside></div>';
+document.querySelector('main').append(panel);
+const a=panel.querySelector('article'),b=panel.querySelector('.open'),sheet=panel.querySelector('aside');
+let y=0;
+if(i===2)a.onscroll=()=>{b.classList.toggle('hide',a.scrollTop>y&&a.scrollTop>20);y=a.scrollTop};
+b.onclick=()=>sheet.hidden=false;
+sheet.querySelectorAll('button').forEach((btn,j)=>btn.onclick=()=>{sheet.hidden=true;const h=a.querySelectorAll('h3')[j];if(h)a.scrollTop=h.offsetTop-12});
+});
+</script></html>
