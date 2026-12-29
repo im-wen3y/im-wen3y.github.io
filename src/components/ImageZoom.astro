@@ -1,0 +1,31 @@
+<dialog aria-label="이미지 확대 보기" id="image-zoom">
+  <button class="w-link">닫기</button>
+  <img alt="" />
+</dialog>
+<script>
+  const zoom = document.querySelector<HTMLDialogElement>('#image-zoom')!;
+  const large = zoom.querySelector('img')!;
+  zoom.onclick = event => { if (event.target !== large) zoom.close(); };
+  for (const image of document.querySelectorAll<HTMLImageElement>('.prose img')) {
+    if (image.closest('a,button')) continue;
+    const target = image.closest('picture') ?? image;
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'zoom-trigger';
+    trigger.setAttribute('aria-label', (image.alt || '이미지') + ' 확대 보기');
+    target.replaceWith(trigger);
+    trigger.append(target);
+    trigger.onclick = () => {
+      large.src = image.currentSrc || image.src;
+      large.alt = image.alt;
+      zoom.showModal();
+    };
+  }
+</script>
+<style>
+  :global(.zoom-trigger) { display: block; background: transparent; border: 0; padding: 0; max-width: 100%; cursor: zoom-in; }
+  dialog { background: var(--bg-canvas); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: var(--space-4); }
+  dialog::backdrop { background: var(--text-primary); opacity: .52; }
+  button { display: flex; margin-left: auto; cursor: pointer; background: transparent; border: none; }
+  img { display: block; width: 85vw; height: 75dvh; object-fit: contain; }
+</style>

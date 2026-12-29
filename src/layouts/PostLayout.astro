@@ -1,6 +1,7 @@
 ---
 import type { MarkdownHeading } from 'astro';
 import CopyLink from '../components/CopyLink.astro';
+import ImageZoom from '../components/ImageZoom.astro';
 import TocSheet from '../components/TocSheet.astro';
 import Toc from '../components/Toc.astro';
 import ScrollTop from '../components/ScrollTop.astro';
@@ -28,6 +29,7 @@ const { title, description, publishedDate, tags } = post.data;
     </header>
     <div class="post__body prose"><slot /></div>
     <CodeCopy />
+    <ImageZoom />
     <footer class="post__footer">
       <div class="w-chips" aria-label="태그">
         {tags.map(tag => <Tag href={`/tags/${tagSlug(tag)}`}>{tag}</Tag>)}
