@@ -9,4 +9,4 @@
 - 목록: `seriesOrder` 순서로 번호 · 제목 전체. 현재 글은 링크가 아닌 `<span aria-current="page">`로 `accent-primary` 700. draft 글은 빼고 번호를 다시 셉니다.
 - 이전 · 다음 편: 원형 36 (Mobile 44) `<a href>` · `chevron_left` / `chevron_right` · `aria-label` “이전 글 / 다음 글”. 없는 쪽은 `aria-disabled="true"`로 `control-disabled` 아이콘과 `border-default` 테두리.
 - 사용하는 쪽이 넘겨 줄 것: 시리즈 id · 이름 (시리즈 파일), 공개된 시리즈 글 목록(제목 · slug · seriesOrder), 현재 글 slug.
-- 시리즈 글이 1편뿐일 때 보일지는 I-24 (지금은 “1/1”로 표시하는 안).
+- 공개된 시리즈 글이 두 편 이상일 때 표시합니다 (I-24).

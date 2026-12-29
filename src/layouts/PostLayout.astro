@@ -1,7 +1,9 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import SeriesBox from '../components/SeriesBox.astro';
 import CopyLink from '../components/CopyLink.astro';
 import ImageZoom from '../components/ImageZoom.astro';
+import { seriesPosts } from '../lib/series';
 import TocSheet from '../components/TocSheet.astro';
 import Toc from '../components/Toc.astro';
 import ScrollTop from '../components/ScrollTop.astro';
@@ -10,10 +12,10 @@ import BaseLayout from './BaseLayout.astro';
 import CodeCopy from '../components/CodeCopy.astro';
 import PostNav from '../components/PostNav.astro';
 import Tag from '../components/Tag.astro';
-import { formatDate, tagSlug } from '../lib/posts';
-import type { Post } from '../lib/posts';
+import { formatDate, tagSlug, getPublishedPosts, type Post } from '../lib/posts';
 interface Props { headings: MarkdownHeading[]; post: Post; prev?: Post; next?: Post; }
 const { post, prev, next, headings } = Astro.props;
+const series = post.data.series ? seriesPosts(await getPublishedPosts(), post.data.series.id) : [];
 const hasToc = headings.some(h => h.depth === 2);
 const { title, description, publishedDate, tags } = post.data;
 ---
@@ -27,6 +29,7 @@ const { title, description, publishedDate, tags } = post.data;
       <h1 class="heading-1">{title}</h1>
       <p class="w-meta post__meta"><time datetime={formatDate(publishedDate).replaceAll(".", "-")}>{formatDate(publishedDate)}</time><CopyLink /></p>
     </header>
+    {series.length >= 2 && <SeriesBox posts={series} post={post} />}
     <div class="post__body prose"><slot /></div>
     <CodeCopy />
     <ImageZoom />
