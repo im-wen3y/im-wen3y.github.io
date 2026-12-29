@@ -13,6 +13,14 @@ const { title, description, showVelog = true } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <title>{title ? `${title} | im-wen3y.dev` : 'im-wen3y.dev'}</title>
     {description && <meta name="description" content={description} />}
+    <script is:inline>
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+    </script>
     <Fonts />
     <slot name="head" />
   </head>

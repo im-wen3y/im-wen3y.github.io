@@ -13,9 +13,21 @@ const isSearch = pathname === '/search' || pathname.startsWith('/search/');
       <a href="/blog" aria-current={isPosts ? 'page' : undefined}>글</a>
       <a href="/search" aria-current={isSearch ? 'page' : undefined}>검색</a>
     </nav>
+    <button class="w-iconbtn theme" aria-label="테마 전환" hidden><Icon name="contrast" /></button>
   </div>
 </header>
 <script>
+  const toggle = document.querySelector<HTMLButtonElement>('.site-header .theme')!;
+  const root = document.documentElement;
+  toggle.hidden = false;
+  toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  toggle.onclick = () => {
+    const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    toggle.setAttribute('aria-pressed', String(dark));
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  };
+
   const menu = document.querySelector<HTMLButtonElement>('.site-header .menu')!;
   const nav = document.getElementById('main-nav')!;
   const mobile = matchMedia('(max-width: 767px)');
