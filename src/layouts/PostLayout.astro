@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import CopyLink from '../components/CopyLink.astro';
 import TocSheet from '../components/TocSheet.astro';
 import Toc from '../components/Toc.astro';
 import ScrollTop from '../components/ScrollTop.astro';
@@ -23,7 +24,7 @@ const { title, description, publishedDate, tags } = post.data;
       <!-- I-08 결정: 상단은 링크가 아닌 전체 태그 텍스트. 색은 text-secondary -->
       <p class="eyebrow post__tags">{tags.join(' · ')}</p>
       <h1 class="heading-1">{title}</h1>
-      <p class="w-meta post__meta"><time datetime={formatDate(publishedDate).replaceAll(".", "-")}>{formatDate(publishedDate)}</time></p>
+      <p class="w-meta post__meta"><time datetime={formatDate(publishedDate).replaceAll(".", "-")}>{formatDate(publishedDate)}</time><CopyLink /></p>
     </header>
     <div class="post__body prose"><slot /></div>
     <CodeCopy />
@@ -87,7 +88,7 @@ const { title, description, publishedDate, tags } = post.data;
   .post__header { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-12); }
   .post__tags { color: var(--text-secondary); overflow-wrap: anywhere; }
   .post__header h1 { overflow-wrap: anywhere; }
-  .post__meta { font-size: 15px; }
+  .post__meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; font-size: 15px; }
   .post__footer { display: flex; flex-direction: column; gap: var(--space-12); margin-top: var(--space-16); padding-top: var(--space-8); border-top: 1px solid var(--border-default); }
   @media (max-width: 767px) { .post__tags { font-size: 13px; } .post__header { padding-bottom: var(--space-8); } .post__footer { margin-top: var(--space-12); } }
 
