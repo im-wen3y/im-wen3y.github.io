@@ -1,0 +1,19 @@
+---
+import BlogList from '../../components/BlogList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, getTags, getPostsByTag } from '../../lib/posts';
+import { paginatePosts } from '../../lib/pagination';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const topics = getTags(posts);
+  return topics.flatMap(tag => paginatePosts(getPostsByTag(posts, tag.slug)).map(page => ({
+    params: { path: tag.slug + (page.currentPage === 1 ? '' : '/page/' + page.currentPage) },
+    props: { tag, topics, page },
+  })));
+}
+const { tag, topics, page } = Astro.props;
+---
+<BaseLayout title={tag.name + ' 글 ' + page.currentPage + '페이지'} description={tag.name + ' 주제의 글을 최신순으로 살펴봅니다.'}>
+  <BlogList {tag} {topics} {page} />
+</BaseLayout>

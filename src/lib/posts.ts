@@ -26,7 +26,6 @@ export function formatDate(date: Date): string {
 }
 
 export function tagSlug(tag: string): string {
-  // 한글 태그는 I-10의 제안대로 보존합니다.
   return tag.trim().normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 }
 
