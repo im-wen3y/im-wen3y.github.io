@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 interface Props { pathname?: string; }
 const { pathname = Astro.url.pathname } = Astro.props;
 const isPosts = pathname === '/blog' || pathname.startsWith('/blog/') || pathname === '/tags' || pathname.startsWith('/tags/');
@@ -7,13 +8,50 @@ const isSearch = pathname === '/search' || pathname.startsWith('/search/');
 <header class="site-header">
   <div class="site-container header-inner">
     <a class="w-logo" href="/">im-wen3y.dev</a>
-    <nav aria-label="주 메뉴">
+    <button class="w-iconbtn menu" aria-controls="main-nav" aria-expanded="false" aria-label="메뉴 열기" hidden><Icon name="menu" /></button>
+    <nav id="main-nav" aria-label="주 메뉴">
       <a href="/blog" aria-current={isPosts ? 'page' : undefined}>글</a>
       <a href="/search" aria-current={isSearch ? 'page' : undefined}>검색</a>
     </nav>
   </div>
 </header>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('.site-header .menu')!;
+  const nav = document.getElementById('main-nav')!;
+  const mobile = matchMedia('(max-width: 767px)');
+  function setMenu(open: boolean) {
+    menu.hidden = !mobile.matches;
+    nav.hidden = mobile.matches && !open;
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    if (open) nav.querySelector('a')?.focus();
+  }
+  setMenu(false);
+  mobile.onchange = () => setMenu(false);
+  menu.onclick = () => setMenu(nav.hidden);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  function dismiss(event: Event) {
+    const target = event.target as Node;
+    if (mobile.matches && !nav.hidden && !nav.contains(target) && !menu.contains(target)) setMenu(false);
+  }
+  document.addEventListener('click', dismiss);
+  document.addEventListener('focusin', dismiss);
+</script>
 <style>
+  .w-logo { margin-right: auto; }
+  .site-header { position: relative; z-index: 5; }
+  @media (max-width: 767px) {
+    .menu:not([hidden]) + nav {
+      position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch;
+      background: var(--bg-canvas); padding: var(--space-4) var(--layout-gutter-mobile);
+      border-block: 1px solid var(--border-default);
+    }
+  }
   .site-header { width: 100%; border-bottom: 1px solid var(--border-default); background: var(--bg-canvas); }
   .header-inner { min-height: var(--layout-header); display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
   nav { display: flex; align-items: center; gap: var(--layout-gutter-tablet); }
