@@ -28,8 +28,35 @@
 .w-chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .w-chip { height: 40px; padding: 0 20px; border-radius: var(--radius-full); background: var(--bg-accent-subtle); color: var(--text-accent-strong); font-size: 15px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; }
 .w-chip[aria-current] { background: var(--accent-primary); color: var(--text-on-accent); font-weight: 700; }
-.w-tag { height: 36px; padding: 0 16px; border-radius: var(--radius-full); background: var(--bg-accent-subtle); color: var(--text-accent-strong); font-size: 14px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; }
-@media (max-width: 767px) { .w-chip, .w-tag { height: var(--layout-touch); } .w-chips--scroll { flex-wrap: nowrap; overflow-x: auto; } }
+.w-chips:has(> .w-tag) { gap: 0 var(--space-2); }
+.w-tag {
+  box-sizing: border-box;
+  min-width: var(--layout-touch);
+  min-height: var(--layout-touch);
+  padding: 0 var(--space-3);
+  position: relative;
+  isolation: isolate;
+  padding-block: calc((var(--layout-touch) - var(--space-8)) / 2);
+  border-radius: var(--radius-full);
+  color: var(--text-accent-strong);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 터치 영역과 배경을 분리해 반지름을 실제 배경 높이에 맞춘다. */
+.w-tag::before {
+  content: "";
+  position: absolute;
+  inset: calc((var(--layout-touch) - var(--space-8)) / 2) 0;
+  z-index: -1;
+  background: var(--bg-accent-subtle);
+  border-radius: var(--radius-full);
+}
+@media (max-width: 767px) { .w-chip { height: var(--layout-touch); } .w-chips--scroll { flex-wrap: nowrap; overflow-x: auto; } }
 .w-meta { font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--text-secondary); }
 /* Header · Footer */
 .w-header { height: var(--layout-header); padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-default); background: var(--bg-canvas); }
