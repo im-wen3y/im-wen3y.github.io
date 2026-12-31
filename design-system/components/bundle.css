@@ -22,6 +22,16 @@
 /* Icon button */
 .w-iconbtn { width: var(--layout-touch); height: var(--layout-touch); border: 0; padding: 0; background: transparent; color: var(--text-primary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .w-iconbtn .w-icon { font-size: 23px; }
+.w-iconbtn.theme { position: relative; }
+.w-iconbtn.theme .w-icon { position: absolute; transition: opacity 160ms ease, transform 160ms ease; }
+:root:not([data-theme="dark"]) .w-iconbtn.theme .w-icon:last-child,
+:root[data-theme="dark"] .w-iconbtn.theme .w-icon:first-child {
+  opacity: 0;
+  transform: rotate(-45deg) scale(.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-iconbtn.theme .w-icon { transition: none; }
+}
 .w-iconbtn--top { width: 48px; height: 48px; border-radius: var(--radius-full); border: 1px solid var(--border-default); background: var(--bg-canvas); box-shadow: var(--shadow-float); }
 .w-iconbtn--top .w-icon { font-size: 21px; }
 /* Chip · Tag */

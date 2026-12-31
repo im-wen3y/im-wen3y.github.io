@@ -62,7 +62,7 @@
 ## 아이콘
 
 - Google Fonts의 Material Symbols Outlined를 씁니다 (weight 400, fill 0). 아이콘 이름을 글자로 넣고 `aria-hidden="true"`를 줍니다.
-- 쓰는 아이콘: `arrow_forward` · `arrow_back` · `arrow_outward`(외부 링크 · 카드) · `arrow_upward`(맨 위로) · `arrow_downward`(정렬) · `search` · `menu` · `contrast`(테마) · `link`(공유) · `toc`(목차) · `expand_more` · `expand_less`(시리즈 목록 접기 · 펴기) · `chevron_left` · `chevron_right`(시리즈 이전 · 다음 편).
+- 쓰는 아이콘: `arrow_forward` · `arrow_back` · `arrow_outward`(외부 링크 · 카드) · `arrow_upward`(맨 위로) · `arrow_downward`(정렬) · `search` · `menu` · `light_mode` · `dark_mode`(테마) · `link`(공유) · `toc`(목차) · `expand_more` · `expand_less`(시리즈 목록 접기 · 펴기) · `chevron_left` · `chevron_right`(시리즈 이전 · 다음 편).
 - 아이콘만 있는 버튼에는 `aria-label`을 줍니다.
 
 ## 로고
