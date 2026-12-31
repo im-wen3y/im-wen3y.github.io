@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+---
+<details class="toc-wrap">
+  <summary>목차<Icon name="expand_more" /></summary>
+</details>
+<script>
+  const toc = document.querySelector<HTMLDetailsElement>('.toc-wrap');
+  const nav = document.getElementById('post-toc');
+  if (toc && nav) {
+    const reader = nav.parentElement!;
+    const tablet = matchMedia('(min-width: 768px) and (max-width: 1199px)');
+    function placeToc() {
+      if (tablet.matches) toc!.append(nav!);
+      else {
+        toc!.open = false;
+        reader.prepend(nav!);
+      }
+    }
+    placeToc();
+    tablet.addEventListener('change', placeToc);
+    toc.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toc.open) {
+        toc.open = false;
+        toc.querySelector('summary')?.focus();
+      }
+    });
+    nav.addEventListener('click', event => {
+      if (tablet.matches && (event.target as Element).closest('a')) toc.open = false;
+    });
+  }
+</script>
+<style>
+  details { display: none; }
+  @media (min-width: 768px) and (max-width: 1199px) {
+    details:has(nav) {
+      display: block;
+      border-block: 1px solid var(--border-default);
+      margin-bottom: var(--space-8);
+    }
+    summary {
+      display: flex; align-items: center; gap: var(--space-2); cursor: pointer;
+      min-height: var(--space-12); list-style: none; font-size: 15px;
+      font-weight: 700; color: var(--text-primary);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary :global(.w-icon) { color: var(--text-secondary); }
+    details[open] :global(.w-icon) { transform: rotate(180deg); }
+    details :global(.w-toc) { border: 0; margin: 0; padding: 0 0 var(--space-3); }
+    details :global(.w-toc__title) { display: none; }
+    details :global(.w-toc a:hover) { color: var(--accent-primary); }
+  }
+</style>

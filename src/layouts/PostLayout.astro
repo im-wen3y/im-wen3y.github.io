@@ -4,7 +4,7 @@ import SeriesBox from '../components/SeriesBox.astro';
 import CopyLink from '../components/CopyLink.astro';
 import ImageZoom from '../components/ImageZoom.astro';
 import { seriesPosts } from '../lib/series';
-import TocSheet from '../components/TocSheet.astro';
+import TocDropdown from '../components/TocDropdown.astro';
 import Toc from '../components/Toc.astro';
 import ScrollTop from '../components/ScrollTop.astro';
 import TextLink from '../components/TextLink.astro';
@@ -29,6 +29,7 @@ const { title, description, publishedDate, tags } = post.data;
       <h1 class="heading-1">{title}</h1>
       <p class="w-meta post__meta"><time datetime={formatDate(publishedDate).replaceAll(".", "-")}>{formatDate(publishedDate)}</time><CopyLink /></p>
     </header>
+    {hasToc && <TocDropdown />}
     {series.length >= 2 && <SeriesBox posts={series} post={post} />}
     <div class="post__body prose body"><slot /></div>
     <CodeCopy />
@@ -44,7 +45,6 @@ const { title, description, publishedDate, tags } = post.data;
   </div>
   <div class="reading-tools">
     <ScrollTop />
-    {hasToc && <TocSheet />}
   </div>
   <script>
     import { readingViewport } from '../lib/readingViewport';
@@ -60,7 +60,6 @@ const { title, description, publishedDate, tags } = post.data;
       const area = readingViewport(root.clientWidth, root.clientHeight, viewport, keyboard?.boundingRect);
       tools.style.setProperty('--covered', area.bottom + 'px');
       tools.style.setProperty('--right-inset', area.right + 'px');
-      tools.style.setProperty('--visible-height', area.visibleHeight + 'px');
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(align);
