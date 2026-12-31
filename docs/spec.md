@@ -10,8 +10,8 @@ Design 캔버스(화면 기획서 v0.1)의 내용을 개발용으로 옮긴 문�
 - 핵심 경험: 관심 있는 기술 글을 쉽게 찾고, 긴 글도 편안하게 읽는다
 - 디자인 키워드: Minimal · Editorial · Readable · Calm
 - 스택: Astro · Markdown/MDX · Content Collections (zod)
-- 배포: Vercel, 도메인 `im-wen3y.dev` (I-11). `astro.config`의 `site`는 `https://im-wen3y.dev`
-- 콘텐츠 운영: dev-wil(Private 원문) → 발행용 Markdown → 이 저장소에 push → Vercel 자동 배포
+- 배포: GitHub Pages (I-11). `astro.config`의 `site`는 `https://im-wen3y.github.io`
+- 콘텐츠 운영: dev-wil(Private 원문) → 발행용 Markdown → 이 저장소의 main에 push → GitHub Actions로 빌드 → GitHub Pages 자동 배포
 - MVP 포함: 최신 글 · 태그 탐색, 글 목록 · 페이지네이션, 글 상세 · 목차 · 코드, 제목 · 본문 검색, 시리즈 박스 · 시리즈 상세, 라이트/다크, 메타 · sitemap · RSS, 자동 배포
 - MVP 제외: 댓글, 조회수, 좋아요, 회원가입 · 로그인, 관리자 페이지, 데이터베이스, 읽기 시간 표시(I-09)
 
@@ -206,7 +206,7 @@ draft: false
 | ID | 에픽 | 작업 | 산출물 | 화면 | 선행 | 우선 | 단계 | 관련 결정 |
 |---|---|---|---|---|---|---|---|---|
 | FE-01 | 셋업 | Astro 프로젝트 생성, TypeScript, 폴더 구조 | astro.config.mjs, src/ 구조 | 공통 | — | P0 | M1 | — |
-| FE-02 | 셋업 | Vercel 프로젝트 연결 · im-wen3y.dev 도메인 연결 (push 시 자동 배포) | Vercel 설정 · astro.config.mjs site | 공통 | FE-01 | P0 | M1 | — |
+| FE-02 | 셋업 | GitHub Pages 연결 (main에 push 시 자동 배포) | .github/workflows/deploy.yml · astro.config.mjs site | 공통 | FE-01 | P0 | M1 | — |
 | FE-03 | 셋업 | 디자인 토큰 CSS 변수(라이트 · 다크), 폰트 로딩, 기본 타이포 | src/styles/global.css | 공통 | FE-01 | P0 | M1 | I-15 |
 | FE-04 | 콘텐츠 | Content Collection 스키마 (04 필드) | content config (zod) | 공통 | FE-01 | P0 | M1 | — |
 | FE-05 | 콘텐츠 | 샘플 글 2~3편 작성 · 이전 | src/content/blog/*.md | 공통 | FE-04 | P0 | M1 | — |
@@ -249,7 +249,7 @@ draft: false
 | 글 상세에서 코드 · 이미지 · 목차가 정상적으로 표시된다. | BLOG-02 | FE-17 ~ 23 | 코드 · 이미지 · H2/H3가 모두 들어간 점검용 글로 확인 |
 | 모바일에서 가로 스크롤 없이 본문을 읽을 수 있다. 코드 블록은 내부 스크롤 허용. | 전체 | FE-30 | 360 · 390px 폭에서 페이지 가로 스크롤 없음 |
 | 라이트 · 다크 테마를 전환하고 선택을 유지할 수 있다. | 전체 | FE-11 | 전환 → 새로고침 · 다른 페이지 이동 후 유지, 깜빡임 없음 |
-| Markdown 파일을 추가해 push하면 Vercel로 자동 배포된다. | — | FE-02 05 | 새 글 push 후 사람 손 없이 im-wen3y.dev에 반영 |
+| Markdown 파일을 추가해 main에 push하면 GitHub Pages로 자동 배포된다. | — | FE-02 05 | 새 글 push 후 사람 손 없이 im-wen3y.github.io에 반영 |
 | 시리즈 글을 순서대로 읽고, 시리즈 상세에서 전체 글을 볼 수 있다. | BLOG-02 SERIES-02 | FE-31 32 34 | 3편 이상 샘플 시리즈로 순서 · N/M · 이전/다음 · 접기/펼치기 확인 |
 | 검색엔진이 게시글을 수집할 수 있도록 메타데이터와 사이트맵을 제공한다. | 전체 | FE-27 28 29 | 페이지 소스의 meta · OG 확인, sitemap에 모든 공개 글 포함 |
 
@@ -270,7 +270,7 @@ draft: false
 | I-08 | 상세 태그 표기 | 상단 태그 줄과 하단 칩 모두 글의 전체 태그를 표시. 상단은 링크가 아닌 텍스트(`eyebrow`, `text-secondary`, 구분자 " · "), 하단은 TAG-01로 이동하는 칩 | FE-17 |
 | I-09 | 읽기 시간 | 표시하지 않음. 기준(분당 글자 수 · 코드 포함 여부)이 서비스마다 달라 숫자가 대략값이라 뺌. 시안 · 컴포넌트 · 데이터 모델(readingTime)에서 제거 | FE-06 |
 | I-10 | 태그 URL 규칙 | 소문자 kebab-case: Next.js → next-js, TanStack Query → tanstack-query. 한글 태그는 그대로 유지 | FE-06 24 |
-| I-11 | 도메인 · 배포 | 커스텀 도메인 im-wen3y.dev 사용. 배포는 GitHub Pages 대신 Vercel (웬디가 직접 연결). astro.config의 site를 https://im-wen3y.dev로 | FE-02 28 |
+| I-11 | 도메인 · 배포 | GitHub Actions로 Astro를 빌드하고 GitHub Pages에 배포. 사이트 주소는 https://im-wen3y.github.io | FE-02 28 |
 | I-12 | 브레이크포인트 | 03의 구간 그대로 확정: Mobile < 768 · Tablet 768 ~ 1199 · Desktop ≥ 1200 | FE-03 |
 | I-15 | 색 토큰 기준 | 5개 프리뷰 중 Spring Jade 선택. Jade 인터랙션, Peach 보조 강조, Champagne 하이라이트 토큰 사용. tokens.json과 tokens.css에 라이트·다크 값 반영. 기존 폰트·레이아웃·간격 유지. 캔버스 시안은 별도 갱신 필요 | FE-03 |
 | I-18 | 추가 시안 | 모두 그림 (시안 줄 오른쪽): 시리즈 글 상세 · SERIES-02 · TAG-01 · SEARCH-01(결과 없음 포함) · SYS-01 · 모바일 메뉴 열림 · 목차 바텀시트 · 다크 모드(HOME-01 D·M, 시리즈 글 상세 D). 다른 화면 다크는 같은 토큰 치환 | FE-09 20 24 25 26 |

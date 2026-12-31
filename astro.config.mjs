@@ -24,7 +24,7 @@ const codeBlock = {
 };
 
 export default defineConfig({
-  site: "https://im-wen3y.dev",
+  site: "https://im-wen3y.github.io",
   markdown: {
     shikiConfig: {
       theme: {
