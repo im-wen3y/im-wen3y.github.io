@@ -1,63 +1,54 @@
 # im-wen3y.dev
 
-프론트엔드 개발 중 마주친 문제와 해결 과정을 기록하는 개인 기술 블로그입니다.
-Astro와 Markdown으로 만들고 GitHub Pages에 배포합니다.
+프론트엔드 개발 중 만난 문제를 재현하고 해결 과정을 기록하는 개인 기술 블로그입니다. 긴 글을 작은 화면에서도 편하게 읽고, 다시 필요한 내용을 본문 속 단어로 찾을 수 있도록 설계했습니다.
 
-[블로그](https://im-wen3y.github.io/) · [글 목록](https://im-wen3y.github.io/blog/) · [RSS](https://im-wen3y.github.io/rss.xml) · [배포 기록](https://github.com/im-wen3y/im-wen3y.github.io/actions/workflows/deploy.yml)
+[블로그 방문하기](https://im-wen3y.github.io/) · [글 검색](https://im-wen3y.github.io/search/) · [디자인 시스템](https://im-wen3y.github.io/design-system/) · [RSS](https://im-wen3y.github.io/rss.xml)
 
-## 로컬에서 실행하기
+## 주요 기능과 설계
 
-Node.js 24와 [package.json](package.json)에 지정된 pnpm 버전을 사용합니다.
+### 화면 너비에 따라 달라지는 목차
+
+모바일에서 고정된 목차 버튼은 본문을 가리고, 가상 키보드나 브라우저 주소창이 나타나면 위치가 달라질 수 있습니다. 화면에서 본문과 목차가 함께 쓸 수 있는 공간을 기준으로 표시 방식을 나눴습니다.
+
+| 화면 너비 | 목차 동작 |
+| --- | --- |
+| 768px 미만 | 목차를 숨겨 본문에 공간을 확보합니다. |
+| 768px 이상 1200px 미만 | 날짜 아래에서 목차를 펼칩니다. 항목을 선택하면 목록이 접히고 해당 제목으로 이동합니다. |
+| 1200px 이상 | 본문 오른쪽에 목차를 고정하고 읽고 있는 구간을 표시합니다. |
+
+[모바일 뷰포트를 비교한 글](https://im-wen3y.github.io/blog/mobile-viewport/) · [목차 구현](src/components/Toc.astro) · [태블릿 펼침 동작](src/components/TocDropdown.astro)
+
+### 별도 서버 없이 본문 검색하기
+
+빌드할 때 공개 글의 제목과 본문을 모아 JSON 검색 색인을 만듭니다. 검색어가 있을 때만 브라우저에서 색인을 불러옵니다. 색인과 검색어에 같은 유니코드 정규화 방식(NFC)을 적용해 한글의 자모 결합 방식이 달라도 같은 단어를 찾을 수 있습니다.
+
+[색인 생성](src/pages/search-index.json.ts) · [검색 화면](src/pages/search.astro)
+
+### Markdown에서 글 목록과 피드까지
+
+Astro Content Collections와 Zod로 글의 제목, 발행일, 태그를 검증합니다. 시리즈에 속한 글은 발행일과 별도로 정한 순서에 따라 이전 글과 다음 글을 연결합니다. 글 목록, 검색 색인, RSS, 사이트맵은 같은 공개 글 목록을 사용해 초안을 일관되게 제외합니다.
+
+[콘텐츠 스키마](src/content.config.ts) · [글 정렬과 탐색](src/lib/posts.ts) · [테스트](tests/)
+
+### 읽기와 코드 활용을 위한 인터페이스
+
+- 라이트·다크 테마에 같은 색상 토큰 이름을 사용하고 브라우저에 사용자의 선택을 저장합니다.
+- 태그 배경은 높이 32px로 표시하면서 터치 영역은 최소 44px로 유지합니다.
+- 코드 블록은 내부에서 가로로 스크롤할 수 있고, 복사 버튼으로 예제 코드를 가져갈 수 있습니다.
+
+[디자인 토큰](design-system/tokens.css) · [테마 전환](src/components/Header.astro) · [코드 복사](src/components/CodeCopy.astro)
+
+## 기술 구성과 배포
+
+Astro와 TypeScript로 화면을 구성하고 Markdown을 정적 HTML로 빌드합니다. `main`에 변경 사항이 올라오면 [GitHub Actions](.github/workflows/deploy.yml)가 빌드 결과를 GitHub Pages에 배포합니다.
+
+## 로컬 실행
+
+Node.js 24와 pnpm 12.5.1을 사용합니다.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-기본 주소는 [localhost:4321](http://localhost:4321/)입니다.
-
-## 글 작성하기
-
-[src/content/blog](src/content/blog)에 Markdown 파일을 추가합니다. 예를 들어 `css-grid.md`는 `/blog/css-grid/`에 게시됩니다.
-
-```markdown
----
-title: "그리드 안에서 긴 제목이 넘치는 이유"
-description: "그리드 열의 최소 너비가 말줄임 처리에 미치는 영향을 살펴봅니다."
-publishedDate: 2026-12-29T14:00:00+09:00
-tags: [CSS, 레이아웃]
-draft: true
----
-
-## 문제 상황
-
-긴 제목을 넣자 카드가 화면 밖으로 밀려났습니다.
-```
-
-- `draft: true`인 글은 로컬과 배포 사이트에서 모두 제외됩니다. 미리 보려면 로컬에서 `false`로 바꿉니다. 이 필드를 생략해도 공개됩니다.
-- 공개 저장소에 푸시한 원본은 초안이어도 누구나 읽을 수 있습니다.
-- 수정일은 `updatedDate`에 기록합니다. 태그는 한 개 이상 필요합니다.
-- 시리즈는 `src/content/series/{id}.json`에 `title`과 `description`을 작성하고 글에 `series`와 `seriesOrder`를 함께 지정합니다.
-
-전체 필드 규칙은 [콘텐츠 스키마](src/content.config.ts)에서 확인할 수 있습니다.
-
-## 테스트와 배포
-
-```sh
-node --test tests/*.test.ts
-pnpm build
-pnpm preview
-```
-
-`main`에 푸시하면 [GitHub Actions](.github/workflows/deploy.yml)가 Astro를 빌드하고 `dist/`에 생성된 정적 파일을 GitHub Pages에 게시합니다. 빌드 결과는 커밋하지 않습니다.
-
-[배포 기록](https://github.com/im-wen3y/im-wen3y.github.io/actions/workflows/deploy.yml)에서 해당 커밋의 `build`와 `deploy` 결과를 확인합니다. 같은 브랜치를 다시 배포하려면 **Run workflow**를 선택합니다.
-
-- 저장소의 **Settings → Pages → Build and deployment → Source**는 **GitHub Actions**로 설정합니다.
-- 배포 주소가 바뀌면 [astro.config.mjs](astro.config.mjs)의 `site`도 변경합니다. 이 주소로 대표 URL, 공유 링크, RSS와 사이트맵을 생성합니다.
-- 기존 Jekyll 파일은 보존하고 있습니다. 새 글은 `_posts/` 대신 `src/content/blog/`에 작성합니다.
-
-## 관련 문서
-
-- [화면 기획서](docs/spec.md)
-- [디자인 시스템](design-system/README.md)
+[localhost:4321](http://localhost:4321/)에서 확인할 수 있습니다. 테스트는 `node --test tests/*.test.ts`, 배포용 빌드는 `pnpm build`로 실행합니다.
