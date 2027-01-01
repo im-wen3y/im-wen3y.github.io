@@ -3,3 +3,6 @@ _site/
 .astro/
 dist/
 node_modules/
+
+# Local TIL drafts
+.drafts/

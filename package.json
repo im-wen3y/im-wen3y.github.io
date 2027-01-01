@@ -4,6 +4,7 @@
   "packageManager": "pnpm@12.5.1",
   "type": "module",
   "scripts": {
+    "import:til": "node scripts/import-til.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"
