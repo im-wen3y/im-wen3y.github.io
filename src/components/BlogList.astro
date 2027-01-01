@@ -17,7 +17,7 @@ const pageHref = tag ? (n: number) => '/tags/' + encodeURIComponent(tag.slug) + 
 <div class="blog-list">
   <header class="list-heading"><h1 class="display">{tag?.name ?? "글"}</h1><p class="lead">고민하고, 시도하고, 배운 것들을 모았습니다.</p></header>
   <SearchInput />
-  {page.totalPosts > 0 && <nav class="topics" aria-label="글 주제"><TopicChip href="/blog" selected={!tag}>전체</TopicChip>{topics.map(topic => <TopicChip selected={tag?.slug === topic.slug} href={`/tags/${encodeURIComponent(topic.slug)}`}>{topic.name}</TopicChip>)}</nav>}
+  {page.totalPosts > 0 && <nav class="w-chips" aria-label="글 주제"><TopicChip href="/blog" selected={!tag}>전체</TopicChip>{topics.map(topic => <TopicChip selected={tag?.slug === topic.slug} href={`/tags/${encodeURIComponent(topic.slug)}`}>{topic.name}</TopicChip>)}</nav>}
   <section aria-label="전체 글 목록">
     <div class="w-toolbar"><p>글 {page.totalPosts}개</p><span class="w-toolbar__sort">최신순<Icon name="arrow_downward" /></span></div>
     {page.posts.length ? <ul class="posts">{page.posts.map(post => <li><PostListItem
@@ -31,11 +31,9 @@ const pageHref = tag ? (n: number) => '/tags/' + encodeURIComponent(tag.slug) + 
   .blog-list { display: grid; grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere; gap: var(--space-8); }
   .list-heading { display: grid; gap: var(--space-4); margin-bottom: var(--space-4); }
   .list-heading p { color: var(--text-secondary); }
-  .topics { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .posts { margin: 0; padding: 0; list-style: none; }
   .posts :global(.w-post) { border-bottom: 0; }
   .posts li:last-child { border-bottom: 1px solid var(--border-default); }
   .posts li:first-child :global(.w-post) { border-top: 0; }
   .empty { padding-block: var(--space-12); color: var(--text-secondary); }
-  @media (max-width: 767px) { .lead { font-size: 17px; } }
 </style>

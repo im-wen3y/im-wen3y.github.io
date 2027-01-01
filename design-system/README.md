@@ -1,6 +1,6 @@
-# im-wen3y.dev 디자인 시스템
+# im-wen3y.dev 디자인 시스템 v0.2
 
-이 폴더는 claude.ai의 "im-wen3y.dev 디자인 시스템"에서 내보낸 파일입니다. 값을 바꿀 때는 `tokens.json`을 먼저 고치고 `tokens.css`를 같은 값으로 맞춥니다.
+실제 컴포넌트는 [디자인 시스템](https://im-wen3y.github.io/design-system/)에서 확인합니다. 값을 바꿀 때는 `tokens.json`을 먼저 고치고 `tokens.css`를 같은 값으로 맞춥니다.
 
 ## 파일
 
@@ -20,7 +20,7 @@
 
 - 화면 문구는 모두 한국어로 씁니다: “글”, “소개”, “검색”, “최근 글”, “전체 보기”, “목록 보기”, “글 24개”. 영어로는 기술 이름(Next.js, React, TanStack Query)과 외부 서비스 이름(GitHub, Velog)만 씁니다.
 - 설명 문장은 “~합니다” 체로 짧게 씁니다: “프론트엔드 개발 과정에서 고민하고, 시도하고, 배운 것들을 기록합니다.”
-- 버튼과 링크는 동사로 끝냅니다: “글 둘러보기”, “링크 복사”, “목차 보기”.
+- 버튼과 링크는 동사로 끝냅니다: “글 둘러보기”, “링크 복사”, “목록 보기”.
 - 이모지는 쓰지 않습니다. 느낌표도 쓰지 않습니다.
 - 날짜는 `YYYY.MM.DD`, 메타 항목 사이는 “ · ”(가운뎃점, 앞뒤 공백)으로 씁니다: “2026.10.15 · Next.js”. 읽기 시간은 표시하지 않습니다 (I-09).
 
@@ -48,9 +48,29 @@
 - 본문과 UI는 IBM Plex Sans KR(`font-sans`), 코드는 IBM Plex Mono(`font-mono`)입니다.
 - Bungee(`font-logo`)는 로고 “im-wen3y.dev”에만 씁니다. 제목이나 영어 문구에는 쓰지 않습니다. `font-synthesis: none`으로 가짜 굵기를 막습니다.
 - 세 글꼴 모두 Google Fonts에서 불러옵니다. 글꼴 파일은 이 시스템에 들어 있지 않습니다.
-- 크기는 Desktop 값이 토큰이고 Mobile 값은 각 스타일 메모에 있습니다: 글 본문 `body` 16/1.6 (Mobile 16), 글 제목 `heading-1` 36 (Mobile 28), 본문 소제목 `heading-3` 24 (Mobile 22).
+- 글자 크기는 `tokens.json`의 `fontSize`와 `mobileFontSize`로 관리합니다. 768px 미만에서 모바일 크기를 적용합니다. 제목 줄 높이는 140%, 본문과 요약은 160%입니다.
+
+| 용도 | 토큰 | PC · 태블릿 | 모바일 |
+| --- | --- | ---: | ---: |
+| 페이지와 글 제목 | heading-1 | 36 | 28 |
+| 섹션과 본문 H2 | heading-2 | 24 | 22 |
+| 글 카드, 목록, 본문 H3 | heading-3 | 20 | 18 |
+| 소개, 본문, 검색 입력 | body | 16 | 16 |
+| 글 요약 | summary | 16 | 14 |
+| 버튼과 링크 | label | 14 | 14 |
+| 날짜와 페이지 번호 | meta | 14 | 14 |
+| 태그와 주제 칩 | caption | 13 | 13 |
+| 코드 | code | 14 | 13 |
+
+기존 `display`, `title`, `lead`, `body-sm`은 각각 heading-1, heading-3, body, body와 같은 규격을 따릅니다.
+`node --test tests/*.test.ts`로 크기 일치 여부를 검사합니다.
 
 ## 간격 · 모서리 · 레이아웃
+
+- 홈 섹션 사이 64px(모바일 40px), 소개 요소와 섹션 제목 아래 16px, 카드와 목록 상하 24px를 사용합니다.
+- 태그와 칩은 배경 높이 32px, 터치 높이 44px, 좌우 여백 12px, 가로 간격 8px입니다.
+- 히어로 배너는 720×300 비율입니다. 홈에서는 PC 오른쪽과 모바일 날짜 위에, 상세에서는 본문 앞에 표시합니다.
+- 참고 자료는 H2와 링크 불릿으로 구성합니다. 한 줄에 출처와 문서 제목을 함께 적습니다.
 
 - 간격은 4px 단위 `space-1` ~ `space-24`입니다.
 - 모서리는 버튼 `radius-sm` 6, 입력 · 코드 블록 · 카드 `radius-md` 10, 칩 · 태그 `radius-full`입니다.
@@ -62,7 +82,7 @@
 ## 아이콘
 
 - Google Fonts의 Material Symbols Outlined를 씁니다 (weight 400, fill 0). 아이콘 이름을 글자로 넣고 `aria-hidden="true"`를 줍니다.
-- 쓰는 아이콘: `arrow_forward` · `arrow_back` · `arrow_outward`(외부 링크 · 카드) · `arrow_upward`(맨 위로) · `arrow_downward`(정렬) · `search` · `menu` · `light_mode` · `dark_mode`(테마) · `link`(공유) · `toc`(목차) · `expand_more` · `expand_less`(시리즈 목록 접기 · 펴기) · `chevron_left` · `chevron_right`(시리즈 이전 · 다음 편).
+- 쓰는 아이콘: `arrow_forward` · `arrow_back` · `arrow_outward`(외부 링크 · 카드) · `arrow_upward`(맨 위로) · `arrow_downward`(정렬) · `search` · `menu` · `light_mode` · `dark_mode`(테마) · `link`(공유) · `expand_more` · `expand_less`(시리즈 목록 접기 · 펴기) · `chevron_left` · `chevron_right`(시리즈 이전 · 다음 편).
 - 아이콘만 있는 버튼에는 `aria-label`을 줍니다.
 
 ## 로고

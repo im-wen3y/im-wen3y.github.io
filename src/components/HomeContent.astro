@@ -21,11 +21,11 @@ const recentPosts = sortPublishedPosts(posts).slice(0, recentPostCount);
     <Button href="/blog" icon="arrow_forward">글 둘러보기</Button>
   </section>
   {recentPosts.length > 0 && topics.length > 0 && <section aria-labelledby="topics-title">
-    <h2 id="topics-title" class="heading-3">주제 둘러보기</h2>
+    <h2 id="topics-title" class="heading-2">주제 둘러보기</h2>
     <div class="topics w-chips">{topics.map(topic => <Tag href={`/tags/${encodeURIComponent(topic.slug)}`}>{topic.name}</Tag>)}</div>
   </section>}
   <section aria-labelledby="recent-title">
-    <div class="section-heading"><h2 id="recent-title" class="heading-3">최근 글</h2><TextLink href="/blog">전체 보기</TextLink></div>
+    <div class="section-heading"><h2 id="recent-title" class="heading-2">최근 글</h2><TextLink href="/blog">전체 보기</TextLink></div>
     {recentPosts.length ? <div class="posts">{recentPosts.map(post => <PostCard
       postId={post.id} href={postHref(post)} title={post.data.title} description={post.data.description}
       publishedDate={formatDate(post.data.publishedDate).replaceAll('.', '-')} topic={post.data.tags[0]!} metaOrder="date-first"
@@ -34,21 +34,17 @@ const recentPosts = sortPublishedPosts(posts).slice(0, recentPostCount);
   </section>
 </div>
 <style>
-  .home-content { display: grid; gap: var(--space-24); }
-  .hero { display: grid; justify-items: start; gap: var(--space-6); padding-block: var(--space-8); }
+  .home-content { display: grid; gap: var(--space-16); }
+  .hero { display: grid; justify-items: start; gap: var(--space-4); padding-block: var(--space-8); }
   .hero p { max-width: var(--layout-article); color: var(--text-secondary); }
-  .home-content :global(.w-btn) { min-height: var(--layout-touch); padding-inline: var(--space-5); font-size: 14px; }
-  .home-content :global(.w-btn .w-icon) { font-size: 18px; }
-  .home-content :global(.w-link) { font-size: 14px; }
   section { min-width: 0; }
-  .topics { margin-top: var(--space-6); }
-  .section-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .topics { margin-top: var(--space-4); }
+  .section-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
   .posts { border-bottom: 1px solid var(--border-default); }
   .empty { padding-block: var(--space-8); border-top: 1px solid var(--border-default); color: var(--text-secondary); }
   .all-posts { display: flex; justify-content: center; margin-top: var(--space-8); }
   @media (max-width: 767px) {
-    .home-content { gap: var(--space-12); }
+    .home-content { gap: var(--space-10); }
     .hero { padding-block: var(--space-4); }
-    .heading-3 { font-size: 22px; }
   }
 </style>

@@ -9,6 +9,15 @@
 <style>html,body{margin:0} body{background:var(--bg-canvas)}</style>
 </head>
 <body class="w-root">
-<div style="display:flex;gap:40px;align-items:flex-start;padding:20px 24px"><nav class="w-toc" aria-label="이 글의 목차"><span class="w-toc__title">목차</span><a href="#" aria-current="true">문제 발견</a><a href="#">원인 분석</a><a href="#">해결 과정</a></nav><div class="w-tocbar" style="width:390px;border:1px solid var(--border-default);border-radius:var(--radius-sm)"><button type="button"><span class="w-icon" aria-hidden="true">toc</span>목차 보기</button></div></div>
-</body>
-</html>
+<style>
+  .tablet, .mobile { display:none }
+  @media(max-width:767px) { .mobile { display:block } }
+  @media(max-width:1199px) { .w-toc { display:none } }
+  @media(min-width:768px) and (max-width:1199px) { .tablet { display:block } }
+</style>
+<div class="w-pv">
+  <p class="mobile body">모바일에서는 목차를 숨깁니다.</p>
+  <nav class="w-toc" aria-label="이 글의 목차"><span class="w-toc__title">목차</span><a href="#" aria-current="true">문제 발견</a><a href="#">해결 과정</a></nav>
+  <details class="tablet"><summary>목차</summary><p>문제 발견</p><p>해결 과정</p></details>
+</div>
+</body></html>

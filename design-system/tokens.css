@@ -90,6 +90,7 @@
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
+  --space-7: 28px;
   --space-8: 32px;
   --space-10: 40px;
   --space-12: 48px;
@@ -111,16 +112,43 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-logo: "Bungee", "IBM Plex Sans KR", system-ui, sans-serif;
 }
-.logo { font-family: var(--font-logo); font-size: 26px; line-height: 1.3; font-weight: 400; }
-.display { font-family: var(--font-sans); font-size: 48px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; }
-.heading-1 { font-family: var(--font-sans); font-size: 36px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; }
-.heading-2 { font-family: var(--font-sans); font-size: 32px; line-height: 1.4; font-weight: 700; }
-.heading-3 { font-family: var(--font-sans); font-size: 24px; line-height: 1.4; font-weight: 700; }
-.title { font-family: var(--font-sans); font-size: 26px; line-height: 1.4; font-weight: 700; }
-.lead { font-family: var(--font-sans); font-size: 20px; line-height: 1.6; font-weight: 400; }
-.body { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; font-weight: 400; }
-.body-sm { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; font-weight: 400; }
-.label { font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-weight: 500; }
-.eyebrow { font-family: var(--font-sans); font-size: 15px; line-height: 1.4; font-weight: 700; }
-.caption { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; font-weight: 500; }
-.code { font-family: var(--font-mono); font-size: 14px; line-height: 1.6; font-weight: 400; }
+:root {
+  --font-size-logo: 26px;
+  --font-size-heading-1: 36px;
+  --font-size-heading-2: 24px;
+  --font-size-heading-3: 20px;
+  --font-size-body: 16px;
+  --font-size-summary: 16px;
+  --font-size-label: 14px;
+  --font-size-caption: 13px;
+  --font-size-meta: 14px;
+  --font-size-eyebrow: 15px;
+  --font-size-code: 14px;
+  --font-size-nav-title: 15px;
+  --line-heading: 1.4;
+  --line-body: 1.6;
+  --line-ui: 1.5;
+}
+@media (max-width: 767px) {
+  :root {
+    --font-size-logo: 21px;
+    --font-size-heading-1: 28px;
+    --font-size-heading-2: 22px;
+    --font-size-heading-3: 18px;
+    --font-size-summary: 14px;
+    --font-size-eyebrow: 13px;
+    --font-size-code: 13px;
+  }
+}
+.logo { font-family: var(--font-logo); font-size: var(--font-size-logo); line-height: 1.3; font-weight: 400; font-synthesis: none; }
+.display, .heading-1 { font-family: var(--font-sans); font-size: var(--font-size-heading-1); line-height: var(--line-heading); font-weight: 700; letter-spacing: -0.02em; }
+.heading-2 { font-family: var(--font-sans); font-size: var(--font-size-heading-2); line-height: var(--line-heading); font-weight: 700; }
+.title, .heading-3 { font-family: var(--font-sans); font-size: var(--font-size-heading-3); line-height: var(--line-heading); font-weight: 700; }
+.lead, .body-sm, .body { font-family: var(--font-sans); font-size: var(--font-size-body); line-height: var(--line-body); font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: var(--font-size-label); line-height: var(--line-ui); font-weight: 700; }
+.eyebrow { font-family: var(--font-sans); font-size: var(--font-size-eyebrow); line-height: var(--line-heading); font-weight: 700; }
+.caption { font-family: var(--font-sans); font-size: var(--font-size-caption); line-height: var(--line-heading); font-weight: 500; }
+.summary { font-family: var(--font-sans); font-size: var(--font-size-summary); line-height: var(--line-body); font-weight: 400; }
+.meta { font-family: var(--font-sans); font-size: var(--font-size-meta); line-height: var(--line-ui); font-weight: 500; }
+.nav-title { font-family: var(--font-sans); font-size: var(--font-size-nav-title); line-height: var(--line-ui); font-weight: 700; }
+.code { font-family: var(--font-mono); font-size: var(--font-size-code); line-height: var(--line-body); font-weight: 400; }
