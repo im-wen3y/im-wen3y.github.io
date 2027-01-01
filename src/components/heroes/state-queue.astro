@@ -1,0 +1,18 @@
+---
+import HeroFrame from '../HeroFrame.astro';
+---
+<HeroFrame id="queue" label="초깃값 1에서 2로 교체를 두 번 하면 2가 되고, 1을 더하는 갱신 함수를 두 번 적용하면 3이 된다.">
+  {[false,true].map(update => (
+    <g transform={update ? 'translate(0 207)' : 'translate(0 93)'} text-anchor="middle" font-size="36" font-weight="600" fill="var(--text-accent-strong)">
+      <path d="M120 0H598m-17-14 17 14-17 14" stroke="var(--accent-primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="101" r="38" stroke="var(--text-accent-strong)" stroke-width="4" fill="var(--bg-canvas)"/>
+      <text x="101" y="12">1</text>
+      {[263,444].map(x => <g>
+        <rect x={x-70} y="-39" width="140" height="78" rx="14" fill={update ? 'var(--bg-canvas)' : 'var(--bg-secondary-subtle)'} stroke={update ? 'var(--accent-primary)' : 'var(--peach-500)'} stroke-width="4"/>
+        <text x={x} y="12" fill={update ? 'var(--accent-primary)' : 'var(--text-on-secondary)'}>{update ? '+ 1' : '= 2'}</text>
+      </g>)}
+      <circle cx="641" r="42" fill={update ? 'var(--accent-primary)' : 'var(--text-on-secondary)'}/>
+      <text x="641" y="13" font-size="40" fill={update ? 'var(--text-on-accent)' : 'var(--bg-secondary-subtle)'}>{update ? '3' : '2'}</text>
+    </g>
+  ))}
+</HeroFrame>

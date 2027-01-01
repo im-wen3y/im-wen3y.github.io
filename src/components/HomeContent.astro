@@ -27,7 +27,7 @@ const recentPosts = sortPublishedPosts(posts).slice(0, recentPostCount);
   <section aria-labelledby="recent-title">
     <div class="section-heading"><h2 id="recent-title" class="heading-2">최근 글</h2><TextLink href="/blog">전체 보기</TextLink></div>
     {recentPosts.length ? <div class="posts">{recentPosts.map(post => <PostCard
-      href={postHref(post)} title={post.data.title} description={post.data.description}
+      postId={post.id} href={postHref(post)} title={post.data.title} description={post.data.description}
       publishedDate={formatDate(post.data.publishedDate).replaceAll('.', '-')} topic={post.data.tags[0]!} metaOrder="date-first"
     />)}</div> : <p class="empty body">아직 공개된 글이 없습니다.</p>}
     {showBottomLink && <div class="all-posts"><Button variant="secondary" href="/blog">모든 글 보기</Button></div>}

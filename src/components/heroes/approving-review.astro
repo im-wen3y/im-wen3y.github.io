@@ -1,0 +1,26 @@
+---
+import HeroFrame from '../HeroFrame.astro';
+---
+<HeroFrame id="review" label="코드 변경 사항을 살펴보고 세 가지 요구사항을 확인한 뒤 승인하는 리뷰">
+  <g stroke="var(--text-accent-strong)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="91" y="44" width="344" height="206" rx="18" fill="var(--bg-canvas)"/>
+    <path d="M91 87H435"/>
+    {['peach-400','champagne-400','jade-400'].map((color,i) => (
+      <circle cx={116+i*20} cy="66" r="6" fill={`var(--${color})`} stroke="none"/>
+    ))}
+    <rect x="108" y="139" width="284" height="34" rx="6" fill="var(--bg-secondary-subtle)" stroke="none"/>
+    <rect x="108" y="176" width="284" height="34" rx="6" fill="var(--bg-accent-subtle)" stroke="none"/>
+    <path d="M122 156h14" stroke="var(--text-on-secondary)"/>
+    <path d="M122 193h14m-7 -7v14" stroke="var(--accent-primary)"/>
+    <path d="M151 116h52m18 0h85M151 226h74" stroke="var(--text-secondary)" stroke-width="9"/>
+    <path d="M171 156h72m18 0h40" stroke="var(--peach-500)" stroke-width="9"/>
+    <path d="M171 193h42m18 0h104" stroke="var(--accent-primary)" stroke-width="9"/>
+    <path d="M402 76h190q18 0 18 18v101q0 18-18 18H465l-42 34v-34h-21q-18 0-18-18V94q0-18 18-18Z" fill="var(--bg-surface)"/>
+    {[112,145,178].map((y,i) => <g transform={`translate(413 ${y})`}>
+      <path d="M0 0l7 7 14-15" stroke="var(--accent-primary)" stroke-width="6" fill="none"/>
+      <path d={`M40 0h${[96,116,70][i]}`} stroke="var(--jade-400)" stroke-width="9"/>
+    </g>)}
+    <circle cx="593" cy="209" r="42" fill="var(--accent-primary)" stroke="var(--bg-surface)" stroke-width="5"/>
+    <path d="M573 209l14 14 27-30" fill="none" stroke="var(--text-on-accent)" stroke-width="8"/>
+  </g>
+</HeroFrame>
