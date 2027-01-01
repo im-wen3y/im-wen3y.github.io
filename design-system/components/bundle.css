@@ -95,14 +95,20 @@
 @media (max-width: 767px) { .w-page { width: var(--layout-touch); height: var(--layout-touch); } }
 /* PostCard · PostListItem */
 .w-post { display: flex; flex-direction: column; padding: var(--space-8) 0; border-top: 1px solid var(--border-default); text-decoration: none; color: var(--text-primary); }
-.w-post__title { margin-top: var(--space-3); font-size: 26px; line-height: 1.4; font-weight: 700; }
-.w-post__summary { margin-top: var(--space-2); font-size: 17px; line-height: 1.6; color: var(--text-secondary); }
+.w-post__title { margin-top: var(--space-3); font-size: 20px; line-height: 1.4; font-weight: 700; }
+.w-post__summary { margin-top: var(--space-2); font-size: 16px; line-height: 1.6; color: var(--text-secondary); }
 .w-post__foot { margin-top: var(--space-4); display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-secondary); }
 .w-post__foot .w-icon { font-size: 21px; }
 .w-post:hover .w-post__title { color: var(--accent-primary); }
 .w-post--list { padding: 28px 0; }
+.w-post--list .w-post__summary { font-size: 17px; }
 .w-post--list .w-post__title { margin-top: 10px; font-size: 24px; }
-@media (max-width: 767px) { .w-post__title { font-size: 20px; } .w-post--list .w-post__title { font-size: 19px; } .w-post__summary { font-size: 15px; } }
+@media (max-width: 767px) {
+  .w-post__title { font-size: 18px; }
+  .w-post__summary { font-size: 14px; }
+  .w-post--list .w-post__title { font-size: 19px; }
+  .w-post--list .w-post__summary { font-size: 15px; }
+}
 /* Code block */
 .w-code { margin: 0; background: var(--bg-code); border-radius: var(--radius-md); padding: 20px 28px 28px; display: flex; flex-direction: column; gap: var(--space-4); }
 .w-code__head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 13px; color: var(--code-comment); }
