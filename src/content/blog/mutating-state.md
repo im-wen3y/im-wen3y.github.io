@@ -124,6 +124,9 @@ function handleToggle(id) {
 - **AI에 맡긴 것**: 리뷰할 PR 코드 작성, 답을 미리 알려주지 않는 진행
 - **AI와 정한 것**: 틀린 예측의 원인 추적(값 vs 렌더링), `Object.is`와 얕은 비교의 층위 구분
 
----
+## 참고 자료
 
-참고: [state 안의 배열 업데이트하기](https://ko.react.dev/learn/updating-arrays-in-state) · [state 안의 객체 업데이트하기](https://ko.react.dev/learn/updating-objects-in-state) · [Object.is (MDN)](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Object/is) · [memo (React)](https://ko.react.dev/reference/react/memo)
+- [React · state 안의 배열 업데이트하기](https://ko.react.dev/learn/updating-arrays-in-state)
+- [React · state 안의 객체 업데이트하기](https://ko.react.dev/learn/updating-objects-in-state)
+- [MDN · Object.is](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Object/is)
+- [React · memo](https://ko.react.dev/reference/react/memo)

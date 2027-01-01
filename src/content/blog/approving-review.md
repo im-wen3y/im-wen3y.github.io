@@ -109,6 +109,8 @@ export default function ProductList({ products }) {
 - **AI에 맡긴 것**: 리뷰할 PR 코드 작성 (결함 유무를 미리 알려주지 않음)
 - **AI와 정한 것**: 승인 코멘트에 무엇을 남겨야 하는지, 필수 수정 / 제안 / 질문의 경계
 
----
+## 참고 자료
 
-참고: [String.prototype.includes (MDN)](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/String/includes) · [Array.prototype.filter (MDN)](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) · [렌더링 중 계산하기 — 불필요한 Effect 피하기](https://ko.react.dev/learn/you-might-not-need-an-effect)
+- [MDN · String.prototype.includes](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/String/includes)
+- [MDN · Array.prototype.filter](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)
+- [React · 렌더링 중 계산하기 — 불필요한 Effect 피하기](https://ko.react.dev/learn/you-might-not-need-an-effect)

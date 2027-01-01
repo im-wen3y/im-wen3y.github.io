@@ -96,6 +96,7 @@ setNumber(n => n + 1);   // 1 → 2
 AI에게 PR 작성자 겸 튜터 역할을 맡기고, 답을 먼저 알려주지 않게 해두었다.
 예측과 리뷰는 내가 쓰고, 틀린 지점에서만 큐를 한 줄씩 따라가는 힌트를 받았다.
 
----
+## 참고 자료
 
-참고: [스냅샷으로서의 State](https://ko.react.dev/learn/state-as-a-snapshot) · [State 업데이트 큐](https://ko.react.dev/learn/queueing-a-series-of-state-updates)
+- [React · 스냅샷으로서의 State](https://ko.react.dev/learn/state-as-a-snapshot)
+- [React · State 업데이트 큐](https://ko.react.dev/learn/queueing-a-series-of-state-updates)
