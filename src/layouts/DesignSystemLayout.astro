@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import '../styles/docs.css';
 import Fonts from '../components/Fonts.astro';
-import Icon from '../components/Icon.astro';
+import ThemeButton from '../components/ThemeButton.astro';
 import { catalog } from '../design-system/catalog';
 interface Props { title: string; active?: string; }
 const { title, active = '' } = Astro.props;
@@ -14,7 +14,9 @@ const { title, active = '' } = Astro.props;
   <meta name="robots" content="noindex,nofollow" />
   <title>{title} | im-wen3y.dev 디자인 시스템</title><Fonts />
   <script is:inline>
-    try { document.documentElement.dataset.theme = localStorage.getItem('docs-theme') === 'dark' ? 'dark' : 'light'; } catch {}
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try { theme = localStorage.getItem('docs-theme') || theme; } catch {}
+    document.documentElement.dataset.theme = theme;
   </script>
 </head>
 <body class="docs">
@@ -22,7 +24,7 @@ const { title, active = '' } = Astro.props;
   <header class="docs-header">
     <a class="logo" href="/design-system">im-wen3y.dev</a>
     <nav aria-label="상단 메뉴"><a href="/design-system" aria-current="page">컴포넌트</a><a href="/">블로그</a></nav>
-    <button id="docs-theme" class="w-iconbtn" aria-label="다크 테마" aria-pressed="false"><Icon name="contrast" /></button>
+    <ThemeButton />
   </header>
   <div class="docs-shell">
     <aside class="docs-sidebar">
@@ -35,14 +37,11 @@ const { title, active = '' } = Astro.props;
     <main id="content" class:list={['docs-main', { 'is-detail': active }]}><slot /></main>
   </div>
   <script>
-    const toggle = document.querySelector<HTMLButtonElement>('#docs-theme');
-    toggle?.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
-    toggle?.addEventListener('click', () => {
-      const dark = document.documentElement.dataset.theme !== 'dark';
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      toggle.setAttribute('aria-pressed', String(dark));
-      try { localStorage.setItem('docs-theme', dark ? 'dark' : 'light'); } catch {}
-    });
+    const sidebar = document.querySelector<HTMLDetailsElement>('.docs-sidebar details')!;
+    const mobile = matchMedia('(max-width: 767px)');
+    function updateSidebar() { sidebar.open = !mobile.matches; }
+    updateSidebar();
+    mobile.addEventListener('change', updateSidebar);
     document.querySelectorAll<HTMLButtonElement>('[data-demo-action]').forEach(button => button.addEventListener('click', () => {
       const status = button.closest('.example-content')?.querySelector('.demo-result');
       if (status) status.textContent = '버튼 동작을 확인했습니다.';

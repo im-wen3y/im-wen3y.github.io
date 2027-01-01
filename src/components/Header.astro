@@ -1,4 +1,5 @@
 ---
+import ThemeButton from './ThemeButton.astro';
 import Icon from './Icon.astro';
 interface Props { pathname?: string; }
 const { pathname = Astro.url.pathname } = Astro.props;
@@ -13,26 +14,11 @@ const isSearch = pathname === '/search' || pathname.startsWith('/search/');
       <a href="/blog" aria-current={isPosts ? 'page' : undefined}>글</a>
       <a href="/search" aria-current={isSearch ? 'page' : undefined}>검색</a>
     </nav>
-    <button class="w-iconbtn theme" aria-label="테마 전환" hidden><Icon name="light_mode" /><Icon name="dark_mode" /></button>
+    <ThemeButton />
   </div>
 </header>
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.site-header .theme')!;
-  const root = document.documentElement;
-  function updateThemeButton() {
-    const dark = root.dataset.theme === 'dark';
-    toggle.setAttribute('aria-pressed', String(dark));
-    toggle.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
-  }
-  updateThemeButton();
-  toggle.hidden = false;
-  toggle.onclick = () => {
-    const dark = root.dataset.theme !== 'dark';
-    root.dataset.theme = dark ? 'dark' : 'light';
-    updateThemeButton();
-    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-  };
-
   const menu = document.querySelector<HTMLButtonElement>('.site-header .menu')!;
   const nav = document.getElementById('main-nav')!;
   const mobile = matchMedia('(max-width: 767px)');
@@ -80,5 +66,5 @@ const isSearch = pathname === '/search' || pathname.startsWith('/search/');
   nav { display: flex; align-items: center; gap: var(--layout-gutter-tablet); }
   nav a { display: inline-flex; align-items: center; min-height: var(--layout-touch); color: var(--text-secondary); text-decoration: none; font-weight: 500; }
   nav a[aria-current] { color: var(--text-primary); font-weight: 700; }
-  @media (max-width: 767px) { .header-inner { min-height: var(--layout-header-mobile); gap: var(--space-1); } .w-logo { font-size: 21px; } nav { gap: var(--space-4); } }
+  @media (max-width: 767px) { .header-inner { min-height: var(--layout-header-mobile); gap: var(--space-1); } nav { gap: var(--space-4); } }
 </style>

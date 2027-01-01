@@ -1,4 +1,15 @@
 ---
+import ThemeButton from '../ThemeButton.astro';
+import Hero from '../heroes/mobile-viewport.astro';
+import CopyLink from '../CopyLink.astro';
+import CodeCopy from '../CodeCopy.astro';
+import ImageZoom from '../ImageZoom.astro';
+import Toc from '../Toc.astro';
+import TocDropdown from '../TocDropdown.astro';
+import PostMeta from '../PostMeta.astro';
+import PostNav from '../PostNav.astro';
+import { getPublishedPosts } from '../../lib/posts';
+import tokens from '../../../design-system/tokens.json';
 import Button from '../Button.astro';
 import SearchInput from '../SearchInput.astro';
 import Header from '../Header.astro';
@@ -11,7 +22,10 @@ import PostListItem from '../PostListItem.astro';
 import Pagination from '../Pagination.astro';
 interface Props { kind: string; compact?: boolean; }
 const { kind, compact = false } = Astro.props;
-const post = { href: '#usage', title: '버그 세 개를 각각 쫓다가, 뿌리가 하나였다', description: '서버와 클라이언트의 로그인 상태를 추적한 기록.', publishedDate: '2026-10-15', topic: 'Next.js' };
+const post = { href: '/blog/mobile-viewport', title: '모바일 목차 버튼, 키보드가 올라오면 가려지지 않을까?', description: '키보드와 주소창이 화면 높이에 미치는 영향을 살펴봤습니다.', publishedDate: '2026-12-29', topic: '크로스 브라우징' };
+const posts = kind === 'post-nav' ? await getPublishedPosts() : [];
+const styles = tokens.type.groups.flatMap(group => group.styles).filter(style => !('aliasOf' in style));
+const headings = [{ depth: 2, slug: 'usage', text: '사용 방법' }, { depth: 2, slug: 'properties', text: '속성' }, { depth: 2, slug: 'guidelines', text: '사용 규칙' }];
 ---
 <div class:list={['example-content', { compact }]}>
   {kind === 'search-input' && <SearchInput />}
@@ -19,21 +33,60 @@ const post = { href: '#usage', title: '버그 세 개를 각각 쫓다가, 뿌�
   {kind === 'footer' && <Footer />}
   {kind === 'button' && <><Button data-demo-action icon="arrow_forward">글 둘러보기</Button><Button variant="secondary" data-demo-action>모든 글 보기</Button>{!compact && <><Button variant="small" data-demo-action>동작 확인하기</Button><Button disabled>비활성 버튼</Button><p class="demo-result caption" role="status" aria-live="polite"></p></>}</>}
   {kind === 'text-link' && <><TextLink href="#usage">전체 글 보기</TextLink><TextLink href="https://github.com/im-wen3y" external>GitHub</TextLink></>}
-  {kind === 'topic-chip' && <><TopicChip href="#usage" selected>전체</TopicChip><TopicChip href="#usage">React</TopicChip><TopicChip href="#usage">TypeScript</TopicChip></>}
-  {kind === 'tag' && <><Tag href="#usage">Next.js</Tag><Tag href="#usage">React</Tag><Tag href="#usage">TanStack Query</Tag></>}
-  {kind === 'post-card' && <PostCard {...post} metaOrder="date-first" />}
+  {kind === 'topic-chip' && <div class="w-chips"><TopicChip href="#usage" selected>전체</TopicChip><TopicChip href="#usage">React</TopicChip><TopicChip href="#usage">TypeScript</TopicChip></div>}
+  {kind === 'tag' && <div class="w-chips"><Tag href="#usage">Next.js</Tag><Tag href="#usage">React</Tag><Tag href="#usage">TanStack Query</Tag></div>}
+  {kind === 'post-card' && <PostCard postId="mobile-viewport" {...post} metaOrder="date-first" />}
   {kind === 'post-list-item' && <PostListItem {...post} metaOrder="date-first" />}
   {kind === 'pagination' && <Pagination currentPage={2} totalPages={3} pageHref={page => `/design-system/pagination#page-${page}`} />}
+  {kind === 'typography' && (compact ? <div><p class="heading-2">글 제목</p><p class="body">본문과 요약</p><p class="caption">태그와 설명</p></div> :
+    <div class="type-samples">{styles.map(style => <div>
+      <p class="meta muted">{style.name} · PC {style.fontSize} / 모바일 {style.mobileFontSize} · {Math.round(style.lineHeight*100)}%</p>
+      <p class={style.name}>{style.sample}</p>
+    </div>)}</div>)}
+  {kind === 'theme-button' && <ThemeButton />}
+  {kind === 'hero-banner' && <Hero />}
+  {kind === 'copy-link' && <><time class="w-meta">2026.12.29</time><CopyLink /></>}
+  {kind === 'code-block' && <div class="post__body"><figure class="w-code"><figcaption class="w-code__head">TypeScript</figcaption><pre><code>const count = 1;</code></pre></figure><CodeCopy /></div>}
+  {kind === 'image-zoom' && <><div class="prose"><img src="/design-system-example.svg" alt="두 단계로 늘어나는 수량" width="240" height="100" /></div><ImageZoom /></>}
+  {kind === 'toc' && <div class="toc-example">
+    {compact ? <div class="w-toc toc-sample">
+      <span class="w-toc__title">목차</span>
+      {headings.map(h => <span class="muted">{h.text}</span>)}
+    </div> : <><Toc headings={headings} /><TocDropdown /></>}
+    <p class="mobile-note body">모바일에서는 목차를 숨깁니다.</p>
+  </div>}
+  {kind === 'meta' && <PostMeta publishedDate={post.publishedDate} topic={post.topic} order="date-first" />}
+  {kind === 'post-nav' && <PostNav prev={posts[1]} next={posts[0]} />}
+  {kind === 'references' && <div><p class="heading-2">참고 자료</p><ul class="refs"><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport">MDN · VisualViewport</a></li><li><a href="https://web.dev/blog/viewport-units">web.dev · 뷰포트 단위</a></li></ul></div>}
 </div>
 <style>
+  .type-samples, .post__body, .toc-example { width: 100%; min-width: 0; }
+  .type-samples { display: grid; gap: var(--space-6); overflow-wrap: anywhere; }
+  .type-samples .meta { margin-bottom: var(--space-2); }
+  .example-content :global(form), .prose, .prose img { max-width: 100%; }
+  .prose img { height: auto; }
+  .example-content :global(.w-postnav) { min-width: 0; }
+  .toc-example :global(.w-toc) { position: static; max-width: 100%; margin-inline: auto; }
+  .mobile-note { display: none; }
+  .toc-sample { font-size: var(--font-size-nav-title); }
+  @media (max-width: 767px) { .mobile-note { display: block; } .toc-sample { display: none; } }
+  .refs { padding-left: var(--space-6); margin-bottom: 0; }
+  .refs a { color: var(--accent-primary); }
+  .refs li + li { margin-top: var(--space-2); }
+
   .example-content { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-4); width: 100%; min-width: 0; }
   .example-content :global(.w-post) { width: 100%; max-width: var(--layout-article); }
   .compact :global(.w-post) { padding-block: var(--space-3); }
-  .compact :global(.w-post__title) { font-size: 16px; }
-  .compact :global(.w-post__summary) { font-size: 14px; }
-  .compact :global(.w-post__foot) { margin-top: var(--space-2); }
+  .compact :global(.w-post__summary), .compact :global(.w-post__foot) { display: none; }
+  .compact :global(.w-post.has-hero) { display: flex; }
+  .compact :global(.w-post__thumbnail) { width: min(100%, 240px); margin-bottom: var(--space-3); }
   .demo-result { flex-basis: 100%; text-align: center; color: var(--text-secondary); }
   .example-content :global(.site-container) { padding-inline: var(--space-4); }
+  .example-content :global(.site-header) { container-type: inline-size; }
+  @container (max-width: 300px) {
+    .example-content :global(.header-inner) { flex-wrap: wrap; justify-content: center; }
+    .example-content :global(.w-logo) { margin-inline: auto; }
+  }
   .compact :global(.header-inner) { flex-direction: column; justify-content: center; padding-block: var(--space-4); }
   .compact :global(.w-footer) { flex-direction: column-reverse; align-items: flex-start; }
 </style>

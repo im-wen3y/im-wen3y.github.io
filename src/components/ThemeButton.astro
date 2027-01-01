@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+---
+<button type="button" class="w-iconbtn theme" aria-label="테마 전환" hidden>
+  <Icon name="light_mode" /><Icon name="dark_mode" />
+</button>
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.w-iconbtn.theme');
+  function syncTheme() {
+    const dark = root.dataset.theme === 'dark';
+    for (const button of buttons) {
+      button.hidden = false;
+      button.setAttribute('aria-pressed', String(dark));
+      button.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    }
+  }
+  syncTheme();
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      syncTheme();
+      const key = document.body.classList.contains('docs') ? 'docs-theme' : 'theme';
+      try { localStorage.setItem(key, root.dataset.theme); } catch {}
+    });
+  }
+</script>
